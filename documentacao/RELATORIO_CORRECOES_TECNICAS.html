@@ -1,0 +1,455 @@
+%PDF-1.4
+%âãÏÓ
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [6 0 R 8 0 R 10 0 R 12 0 R 14 0 R 16 0 R 18 0 R 20 0 R 22 0 R] /Count 9 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Length 2998 >>
+stream
+BT /F2 20 Tf 48 781.00 Td (Relatório de Validação Final) Tj ET
+BT /F1 10.5 Tf 48 751.00 Td (Atualizado em 2026-06-03 após a rodada de Multi-CNPJ, filtro multiempresa e CNPJ extra) Tj ET
+BT /F1 10.5 Tf 48 736.00 Td (comercial.) Tj ET
+BT /F2 15 Tf 48 699.00 Td (1. Resumo Real da Rodada) Tj ET
+BT /F1 10.5 Tf 48 669.00 Td (Concluído e validado por comandos:) Tj ET
+BT /F1 10.5 Tf 60 642.00 Td (- filtro global multiempresa/multi-CNPJ com seleção múltipla na sidebar;) Tj ET
+BT /F1 10.5 Tf 60 627.00 Td (- Dashboard com consultas por múltiplas empresas e bloco consolidado por CNPJ;) Tj ET
+BT /F1 10.5 Tf 60 612.00 Td (- Fluxo de Caixa com escopo multiempresa e exportação informando o escopo;) Tj ET
+BT /F1 10.5 Tf 60 597.00 Td (- DRE consolidando múltiplas empresas pela RPC existente calcular_dre;) Tj ET
+BT /F1 10.5 Tf 60 582.00 Td (- BI com consultas multiempresa para lançamentos e dimensões;) Tj ET
+BT /F1 10.5 Tf 60 567.00 Td (- seleção explícita de empresa/CNPJ no modal de novo lançamento;) Tj ET
+BT /F1 10.5 Tf 60 552.00 Td (- CNPJ/empresa extra como recurso comercial em planos e add-ons;) Tj ET
+BT /F1 10.5 Tf 60 537.00 Td (- metadata tipada para compra pendente de CNPJ extra;) Tj ET
+BT /F1 10.5 Tf 60 522.00 Td (- cadastro de empresa validando limite via RPC preparada;) Tj ET
+BT /F1 10.5 Tf 60 507.00 Td (- migration 20260603100000_multi_cnpj_commercial_limits.sql;) Tj ET
+BT /F1 10.5 Tf 60 492.00 Td (- testes novos para escopo multiempresa;) Tj ET
+BT /F1 10.5 Tf 60 477.00 Td (- redução de vulnerabilidades npm de 17 para 3 sem --force;) Tj ET
+BT /F1 10.5 Tf 60 462.00 Td (- redução dos warnings de lint de 15/18 históricos para 11 warnings restantes.) Tj ET
+BT /F1 10.5 Tf 48 432.00 Td (Não validado em runtime/banco:) Tj ET
+BT /F1 10.5 Tf 60 405.00 Td (- aplicação das migrations;) Tj ET
+BT /F1 10.5 Tf 60 390.00 Td (- RPC verificar_limite_cnpjs em Supabase real;) Tj ET
+BT /F1 10.5 Tf 60 375.00 Td (- webhooks/gateways reais;) Tj ET
+BT /F1 10.5 Tf 60 360.00 Td (- scheduler real;) Tj ET
+BT /F1 10.5 Tf 60 345.00 Td (- MFA/TOTP real;) Tj ET
+BT /F1 10.5 Tf 60 330.00 Td (- Supabase Storage real;) Tj ET
+BT /F1 10.5 Tf 60 315.00 Td (- validação visual/browser com dados reais.) Tj ET
+BT /F2 15 Tf 48 278.00 Td (2. Comandos Executados) Tj ET
+BT /F1 10.5 Tf 48 248.00 Td (Ambiente e Supabase:) Tj ET
+BT /F1 9 Tf 62 221.00 Td (printenv SUPABASE_ACCESS_TOKEN) Tj ET
+BT /F1 9 Tf 62 206.00 Td (docker --version) Tj ET
+BT /F1 9 Tf 62 191.00 Td (npm exec --yes --package supabase -- supabase --version) Tj ET
+BT /F1 9 Tf 62 176.00 Td (npm exec --yes --package supabase -- supabase gen types typescript --project-id) Tj ET
+BT /F1 9 Tf 62 161.00 Td (yrrphcxrtwqztoahcatk --schema public) Tj ET
+BT /F1 10.5 Tf 48 131.00 Td (Dependências e segurança:) Tj ET
+BT /F1 9 Tf 62 104.00 Td (npm audit --audit-level=moderate) Tj ET
+BT /F1 9 Tf 62 89.00 Td (npm install date-fns@^3.6.0) Tj ET
+BT /F1 9 Tf 62 74.00 Td (npm audit fix) Tj ET
+BT /F1 9 Tf 62 59.00 Td (npx update-browserslist-db@latest) Tj ET
+endstream
+endobj
+6 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 5 0 R >>
+endobj
+7 0 obj
+<< /Length 2370 >>
+stream
+BT /F1 10.5 Tf 48 796.00 Td (Validação final:) Tj ET
+BT /F1 9 Tf 62 769.00 Td (npm run format) Tj ET
+BT /F1 9 Tf 62 754.00 Td (npm run lint) Tj ET
+BT /F1 9 Tf 62 739.00 Td (npm run typecheck) Tj ET
+BT /F1 9 Tf 62 724.00 Td (npm run build) Tj ET
+BT /F1 9 Tf 62 709.00 Td (npm test) Tj ET
+BT /F1 10.5 Tf 48 679.00 Td (Observação de ambiente:) Tj ET
+BT /F1 10.5 Tf 60 652.00 Td (- npm continua ausente no PATH padrão do shell.) Tj ET
+BT /F1 10.5 Tf 60 637.00 Td (- As execuções foram feitas com o Node/NPM oficial preparado em) Tj ET
+BT /F1 10.5 Tf 60 622.00 Td (/private/tmp/node-official/node-v24.14.0-darwin-arm64/bin.) Tj ET
+BT /F2 15 Tf 48 585.00 Td (3. Resultado Real dos Comandos) Tj ET
+BT /F2 12 Tf 48 548.00 Td (Supabase CLI e Types) Tj ET
+BT /F1 10.5 Tf 60 521.00 Td (- Supabase CLI via npm exec: versão 2.104.0.) Tj ET
+BT /F1 10.5 Tf 60 506.00 Td (- supabase gen types: falhou com Access token not provided.) Tj ET
+BT /F1 10.5 Tf 60 491.00 Td (- Motivo: SUPABASE_ACCESS_TOKEN ausente.) Tj ET
+BT /F1 10.5 Tf 60 476.00 Td (- src/integrations/supabase/types.ts foi atualizado manualmente apenas para a nova RPC) Tj ET
+BT /F1 10.5 Tf 60 461.00 Td (preparada; não foi regenerado via CLI.) Tj ET
+BT /F1 10.5 Tf 48 431.00 Td (Status:) Tj ET
+BT /F1 10.5 Tf 60 404.00 Td (- [ ] Supabase types regenerados via CLI;) Tj ET
+BT /F1 10.5 Tf 60 389.00 Td (- [!] bloqueado por ausência de SUPABASE_ACCESS_TOKEN.) Tj ET
+BT /F2 12 Tf 48 352.00 Td (Migrations) Tj ET
+BT /F1 10.5 Tf 60 325.00 Td (- Docker: não encontrado.) Tj ET
+BT /F1 10.5 Tf 60 310.00 Td (- Supabase local: não iniciado/aplicado.) Tj ET
+BT /F1 10.5 Tf 60 295.00 Td (- Supabase remoto/teste: não aplicado por falta de token/credencial administrativa.) Tj ET
+BT /F1 10.5 Tf 48 265.00 Td (Migrations pendentes de aplicação real:) Tj ET
+BT /F1 10.5 Tf 60 238.00 Td (- 20260602120000_commercial_saas_restructure.sql;) Tj ET
+BT /F1 10.5 Tf 60 223.00 Td (- 20260602133000_storage_commercial_limits.sql;) Tj ET
+BT /F1 10.5 Tf 60 208.00 Td (- 20260603100000_multi_cnpj_commercial_limits.sql.) Tj ET
+BT /F1 10.5 Tf 48 178.00 Td (Status:) Tj ET
+BT /F1 10.5 Tf 60 151.00 Td (- [ ] migrations aplicadas em banco local/remoto;) Tj ET
+BT /F1 10.5 Tf 60 136.00 Td (- [!] bloqueado por ausência de Docker e credenciais Supabase.) Tj ET
+BT /F2 12 Tf 48 99.00 Td (npm run format) Tj ET
+BT /F1 10.5 Tf 48 69.00 Td (Resultado:) Tj ET
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 7 0 R >>
+endobj
+9 0 obj
+<< /Length 1951 >>
+stream
+BT /F1 10.5 Tf 60 796.00 Td (- passou com código 0;) Tj ET
+BT /F1 10.5 Tf 60 781.00 Td (- Prettier formatou arquivos alterados.) Tj ET
+BT /F1 10.5 Tf 48 751.00 Td (Status: [x] concluído e validado.) Tj ET
+BT /F2 12 Tf 48 714.00 Td (npm run lint) Tj ET
+BT /F1 10.5 Tf 48 684.00 Td (Resultado:) Tj ET
+BT /F1 10.5 Tf 60 657.00 Td (- passou com código 0;) Tj ET
+BT /F1 10.5 Tf 60 642.00 Td (- 0 erros;) Tj ET
+BT /F1 10.5 Tf 60 627.00 Td (- 11 warnings restantes.) Tj ET
+BT /F1 10.5 Tf 48 597.00 Td (Warnings restantes:) Tj ET
+BT /F1 10.5 Tf 60 570.00 Td (- react-refresh/only-export-components em componentes shadcn/contextos que exportam) Tj ET
+BT /F1 10.5 Tf 60 555.00 Td (helpers junto com componentes.) Tj ET
+BT /F1 10.5 Tf 48 525.00 Td (Warnings corrigidos nesta rodada:) Tj ET
+BT /F1 10.5 Tf 60 498.00 Td (- warnings react-hooks/exhaustive-deps em Alertas, BI, FluxoCaixa, DRE, Empresas e) Tj ET
+BT /F1 10.5 Tf 60 483.00 Td (Regras.) Tj ET
+BT /F1 10.5 Tf 48 453.00 Td (Status:) Tj ET
+BT /F1 10.5 Tf 60 426.00 Td (- [x] lint aprovado sem erros;) Tj ET
+BT /F1 10.5 Tf 60 411.00 Td (- [~] 11 warnings documentados.) Tj ET
+BT /F2 12 Tf 48 374.00 Td (npm run typecheck) Tj ET
+BT /F1 10.5 Tf 48 344.00 Td (Resultado:) Tj ET
+BT /F1 10.5 Tf 60 317.00 Td (- passou com código 0;) Tj ET
+BT /F1 10.5 Tf 60 302.00 Td (- 0 erros.) Tj ET
+BT /F1 10.5 Tf 48 272.00 Td (Status: [x] concluído e validado.) Tj ET
+BT /F2 12 Tf 48 235.00 Td (npm run build) Tj ET
+BT /F1 10.5 Tf 48 205.00 Td (Resultado:) Tj ET
+BT /F1 10.5 Tf 60 178.00 Td (- passou com código 0;) Tj ET
+BT /F1 10.5 Tf 60 163.00 Td (- Vite 5.4.21;) Tj ET
+BT /F1 10.5 Tf 60 148.00 Td (- 2677 módulos transformados;) Tj ET
+BT /F1 10.5 Tf 60 133.00 Td (- dist/ gerado.) Tj ET
+BT /F1 10.5 Tf 48 103.00 Td (Warnings restantes:) Tj ET
+BT /F1 10.5 Tf 60 76.00 Td (- Browserslist/caniuse-lite desatualizado;) Tj ET
+BT /F1 10.5 Tf 60 61.00 Td (- chunk JS principal acima de 500 kB: aproximadamente 1,885 kB.) Tj ET
+endstream
+endobj
+10 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 9 0 R >>
+endobj
+11 0 obj
+<< /Length 2083 >>
+stream
+BT /F1 10.5 Tf 48 796.00 Td (Tentativa de correção do Browserslist:) Tj ET
+BT /F1 10.5 Tf 60 769.00 Td (- npx update-browserslist-db@latest falhou porque a ferramenta tentou executar bun) Tj ET
+BT /F1 10.5 Tf 60 754.00 Td (info, mas bun não existe no ambiente.) Tj ET
+BT /F1 10.5 Tf 48 724.00 Td (Status:) Tj ET
+BT /F1 10.5 Tf 60 697.00 Td (- [x] build aprovado;) Tj ET
+BT /F1 10.5 Tf 60 682.00 Td (- [~] warnings de otimização/ambiente documentados.) Tj ET
+BT /F2 12 Tf 48 645.00 Td (npm test) Tj ET
+BT /F1 10.5 Tf 48 615.00 Td (Resultado:) Tj ET
+BT /F1 10.5 Tf 60 588.00 Td (- passou com código 0;) Tj ET
+BT /F1 10.5 Tf 60 573.00 Td (- 5 arquivos de teste;) Tj ET
+BT /F1 10.5 Tf 60 558.00 Td (- 15 testes aprovados.) Tj ET
+BT /F1 10.5 Tf 48 528.00 Td (Arquivos:) Tj ET
+BT /F1 10.5 Tf 60 501.00 Td (- src/test/example.test.ts;) Tj ET
+BT /F1 10.5 Tf 60 486.00 Td (- src/lib/i18n.test.ts;) Tj ET
+BT /F1 10.5 Tf 60 471.00 Td (- src/lib/storage.test.ts;) Tj ET
+BT /F1 10.5 Tf 60 456.00 Td (- src/lib/brasil.test.ts;) Tj ET
+BT /F1 10.5 Tf 60 441.00 Td (- src/lib/multiEmpresa.test.ts.) Tj ET
+BT /F1 10.5 Tf 48 411.00 Td (Status: [x] concluído e validado.) Tj ET
+BT /F2 12 Tf 48 374.00 Td (npm audit) Tj ET
+BT /F1 10.5 Tf 48 344.00 Td (Antes:) Tj ET
+BT /F1 10.5 Tf 60 317.00 Td (- 17 vulnerabilidades: 7 moderadas, 9 altas, 1 crítica.) Tj ET
+BT /F1 10.5 Tf 48 287.00 Td (Correções aplicadas:) Tj ET
+BT /F1 10.5 Tf 60 260.00 Td (- date-fns alinhado para ^3.6.0, compatível com react-day-picker@8.10.1;) Tj ET
+BT /F1 10.5 Tf 60 245.00 Td (- npm audit fix sem --force atualizou dependências transitivas.) Tj ET
+BT /F1 10.5 Tf 48 215.00 Td (Depois:) Tj ET
+BT /F1 10.5 Tf 60 188.00 Td (- 3 vulnerabilidades restantes:) Tj ET
+BT /F1 10.5 Tf 48 170.00 Td (- esbuild via vite;) Tj ET
+BT /F1 10.5 Tf 48 152.00 Td (- vite;) Tj ET
+BT /F1 10.5 Tf 48 134.00 Td (- vitest.) Tj ET
+BT /F1 10.5 Tf 48 104.00 Td (Motivo da pendência:) Tj ET
+BT /F1 10.5 Tf 60 77.00 Td (- correção exige npm audit fix --force, instalando versões breaking como vite@8 e) Tj ET
+BT /F1 10.5 Tf 60 62.00 Td (vitest@4.1.8.) Tj ET
+endstream
+endobj
+12 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 11 0 R >>
+endobj
+13 0 obj
+<< /Length 2733 >>
+stream
+BT /F1 10.5 Tf 48 796.00 Td (Status:) Tj ET
+BT /F1 10.5 Tf 60 769.00 Td (- [~] vulnerabilidades reduzidas;) Tj ET
+BT /F1 10.5 Tf 60 754.00 Td (- [!] 3 vulnerabilidades pendentes por exigirem upgrade breaking.) Tj ET
+BT /F2 15 Tf 48 717.00 Td (4. Multi-CNPJ e Filtro Multiempresa) Tj ET
+BT /F1 10.5 Tf 48 687.00 Td (Arquivos principais:) Tj ET
+BT /F1 10.5 Tf 60 660.00 Td (- src/lib/multiEmpresa.ts;) Tj ET
+BT /F1 10.5 Tf 60 645.00 Td (- src/lib/multiEmpresa.test.ts;) Tj ET
+BT /F1 10.5 Tf 60 630.00 Td (- src/components/AppLayout.tsx;) Tj ET
+BT /F1 10.5 Tf 60 615.00 Td (- src/pages/Index.tsx;) Tj ET
+BT /F1 10.5 Tf 60 600.00 Td (- src/pages/FluxoCaixa.tsx;) Tj ET
+BT /F1 10.5 Tf 60 585.00 Td (- src/pages/DRE.tsx;) Tj ET
+BT /F1 10.5 Tf 60 570.00 Td (- src/pages/BI.tsx;) Tj ET
+BT /F1 10.5 Tf 60 555.00 Td (- src/pages/Lancamentos.tsx.) Tj ET
+BT /F1 10.5 Tf 48 525.00 Td (Implementado:) Tj ET
+BT /F1 10.5 Tf 60 498.00 Td (- seleção global de todas, uma ou múltiplas empresas/CNPJs;) Tj ET
+BT /F1 10.5 Tf 60 483.00 Td (- preferência salva via EmpresaContext;) Tj ET
+BT /F1 10.5 Tf 60 468.00 Td (- escopo calculado somente com empresas permitidas ao usuário;) Tj ET
+BT /F1 10.5 Tf 60 453.00 Td (- Dashboard, Fluxo de Caixa, DRE e BI usam a seleção global;) Tj ET
+BT /F1 10.5 Tf 60 438.00 Td (- Dashboard mostra visão consolidada e cards por empresa/CNPJ;) Tj ET
+BT /F1 10.5 Tf 60 423.00 Td (- novo lançamento permite escolher explicitamente a empresa/CNPJ quando houver mais de) Tj ET
+BT /F1 10.5 Tf 60 408.00 Td (uma.) Tj ET
+BT /F1 10.5 Tf 48 378.00 Td (Status:) Tj ET
+BT /F1 10.5 Tf 60 351.00 Td (- [~] validado por lint/typecheck/build/test;) Tj ET
+BT /F1 10.5 Tf 60 336.00 Td (- [!] não validado visualmente em browser;) Tj ET
+BT /F1 10.5 Tf 60 321.00 Td (- [!] backend/RLS real depende de migrations e políticas aplicadas no Supabase.) Tj ET
+BT /F2 15 Tf 48 284.00 Td (5. CNPJ Extra Comercial) Tj ET
+BT /F1 10.5 Tf 48 254.00 Td (Arquivos principais:) Tj ET
+BT /F1 10.5 Tf 60 227.00 Td (- src/lib/commercialResources.ts;) Tj ET
+BT /F1 10.5 Tf 60 212.00 Td (- src/lib/payments.ts;) Tj ET
+BT /F1 10.5 Tf 60 197.00 Td (- src/pages/Empresas.tsx;) Tj ET
+BT /F1 10.5 Tf 60 182.00 Td (- src/pages/Planos.tsx;) Tj ET
+BT /F1 10.5 Tf 60 167.00 Td (- src/pages/PlanoAddons.tsx;) Tj ET
+BT /F1 10.5 Tf 60 152.00 Td (- src/components/AddonsSection.tsx;) Tj ET
+BT /F1 10.5 Tf 60 137.00 Td (- src/pages/Landing.tsx;) Tj ET
+BT /F1 10.5 Tf 60 122.00 Td (- supabase/migrations/20260603100000_multi_cnpj_commercial_limits.sql.) Tj ET
+BT /F1 10.5 Tf 48 92.00 Td (Implementado:) Tj ET
+BT /F1 10.5 Tf 60 65.00 Td (- recursos empresas e cnpjs em limites de plano;) Tj ET
+BT /F1 10.5 Tf 60 50.00 Td (- recursos empresa_extra e cnpj_extra em add-ons;) Tj ET
+endstream
+endobj
+14 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 13 0 R >>
+endobj
+15 0 obj
+<< /Length 3230 >>
+stream
+BT /F1 10.5 Tf 60 796.00 Td (- rótulos comerciais para landing/admin/assinatura;) Tj ET
+BT /F1 10.5 Tf 60 781.00 Td (- metadata tipada com produto_tipo = cnpj_extra;) Tj ET
+BT /F1 10.5 Tf 60 766.00 Td (- transação pendente para CNPJ extra, sem simular pagamento aprovado;) Tj ET
+BT /F1 10.5 Tf 60 751.00 Td (- RPC preparada verificar_limite_cnpjs;) Tj ET
+BT /F1 10.5 Tf 60 736.00 Td (- cadastro de empresa chama RPC antes de inserir;) Tj ET
+BT /F1 10.5 Tf 60 721.00 Td (- tentativa bloqueada é auditada por logAction;) Tj ET
+BT /F1 10.5 Tf 60 706.00 Td (- novo cadastro cria vínculo em usuarios_empresas.) Tj ET
+BT /F1 10.5 Tf 48 676.00 Td (Status:) Tj ET
+BT /F1 10.5 Tf 60 649.00 Td (- [~] implementado no código e validado por comandos;) Tj ET
+BT /F1 10.5 Tf 60 634.00 Td (- [ ] CNPJ extra liberado por webhook real;) Tj ET
+BT /F1 10.5 Tf 60 619.00 Td (- [ ] CNPJ extra liberado por aprovação administrativa validada em banco;) Tj ET
+BT /F1 10.5 Tf 60 604.00 Td (- [!] bloqueio backend real depende da migration aplicada.) Tj ET
+BT /F2 15 Tf 48 567.00 Td (6. Status das Promessas Críticas) Tj ET
+BT /F1 10.5 Tf 60 540.00 Td (- Multigateway: [~] estruturado e compilando; gateway real não conectado.) Tj ET
+BT /F1 10.5 Tf 60 525.00 Td (- Checkout pendente: [x] não simula pagamento confirmado.) Tj ET
+BT /F1 10.5 Tf 60 510.00 Td (- CNPJ extra no checkout: [~] metadata tipada e transação pendente; gateway real não) Tj ET
+BT /F1 10.5 Tf 60 495.00 Td (validado.) Tj ET
+BT /F1 10.5 Tf 60 480.00 Td (- Landing dinâmica: [~] build validado; dados reais em banco não validados.) Tj ET
+BT /F1 10.5 Tf 60 465.00 Td (- Armazenamento: [~] estrutura e testes existentes seguem passando; Supabase Storage) Tj ET
+BT /F1 10.5 Tf 60 450.00 Td (real não validado.) Tj ET
+BT /F1 10.5 Tf 60 435.00 Td (- MFA/TOTP: [~] compila; runtime Supabase Auth não validado.) Tj ET
+BT /F1 10.5 Tf 60 420.00 Td (- Alertas operacionais: [~] estrutura preparada; scheduler real não configurado.) Tj ET
+BT /F1 10.5 Tf 60 405.00 Td (- Permissões por CNPJ: [~] seleção respeita empresas do contexto; RLS/backend real) Tj ET
+BT /F1 10.5 Tf 60 390.00 Td (depende de banco aplicado.) Tj ET
+BT /F1 10.5 Tf 60 375.00 Td (- Dashboard consolidado: [~] código validado por build/test; visual/runtime não) Tj ET
+BT /F1 10.5 Tf 60 360.00 Td (validado.) Tj ET
+BT /F1 10.5 Tf 60 345.00 Td (- Dashboard por CNPJ: [~] cards por empresa/CNPJ implementados; visual/runtime não) Tj ET
+BT /F1 10.5 Tf 60 330.00 Td (validado.) Tj ET
+BT /F2 15 Tf 48 293.00 Td (7. Lista Final de any) Tj ET
+BT /F1 10.5 Tf 48 263.00 Td (Comando:) Tj ET
+BT /F1 9 Tf 62 236.00 Td (rg "\\bany\\b|as any|as unknown as|@ts-ignore|@ts-expect-error" src/pages) Tj ET
+BT /F1 9 Tf 62 221.00 Td (src/components src/contexts src/lib tailwind.config.ts package.json -n) Tj ET
+BT /F1 10.5 Tf 48 191.00 Td (Resultado:) Tj ET
+BT /F1 10.5 Tf 60 164.00 Td (- Nenhum uso técnico indevido encontrado nos escopos verificados.) Tj ET
+BT /F1 10.5 Tf 60 149.00 Td (- Única ocorrência: texto de tradução em src/lib/i18n.ts: "You don't have any extras) Tj ET
+BT /F1 10.5 Tf 60 134.00 Td (yet.".) Tj ET
+BT /F1 10.5 Tf 48 104.00 Td (Status: [x] validado.) Tj ET
+BT /F2 15 Tf 48 67.00 Td (8. Arquivos Alterados Nesta Rodada) Tj ET
+endstream
+endobj
+16 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 15 0 R >>
+endobj
+17 0 obj
+<< /Length 3786 >>
+stream
+BT /F1 10.5 Tf 60 796.00 Td (- package.json;) Tj ET
+BT /F1 10.5 Tf 60 781.00 Td (- package-lock.json;) Tj ET
+BT /F1 10.5 Tf 60 766.00 Td (- README_COMERCIAL_SAAS.md;) Tj ET
+BT /F1 10.5 Tf 60 751.00 Td (- RELATORIO_REESTRUTURACAO_COMERCIAL_SAAS.md;) Tj ET
+BT /F1 10.5 Tf 60 736.00 Td (- RELATORIO_CORRECOES_TECNICAS.md;) Tj ET
+BT /F1 10.5 Tf 60 721.00 Td (- RELATORIO_VALIDACAO_FINAL.md;) Tj ET
+BT /F1 10.5 Tf 60 706.00 Td (- src/components/AddonsSection.tsx;) Tj ET
+BT /F1 10.5 Tf 60 691.00 Td (- src/components/AppLayout.tsx;) Tj ET
+BT /F1 10.5 Tf 60 676.00 Td (- src/integrations/supabase/types.ts;) Tj ET
+BT /F1 10.5 Tf 60 661.00 Td (- src/lib/commercialResources.ts;) Tj ET
+BT /F1 10.5 Tf 60 646.00 Td (- src/lib/multiEmpresa.ts;) Tj ET
+BT /F1 10.5 Tf 60 631.00 Td (- src/lib/multiEmpresa.test.ts;) Tj ET
+BT /F1 10.5 Tf 60 616.00 Td (- src/lib/payments.ts;) Tj ET
+BT /F1 10.5 Tf 60 601.00 Td (- src/pages/Alertas.tsx;) Tj ET
+BT /F1 10.5 Tf 60 586.00 Td (- src/pages/BI.tsx;) Tj ET
+BT /F1 10.5 Tf 60 571.00 Td (- src/pages/DRE.tsx;) Tj ET
+BT /F1 10.5 Tf 60 556.00 Td (- src/pages/Empresas.tsx;) Tj ET
+BT /F1 10.5 Tf 60 541.00 Td (- src/pages/FluxoCaixa.tsx;) Tj ET
+BT /F1 10.5 Tf 60 526.00 Td (- src/pages/Index.tsx;) Tj ET
+BT /F1 10.5 Tf 60 511.00 Td (- src/pages/Lancamentos.tsx;) Tj ET
+BT /F1 10.5 Tf 60 496.00 Td (- src/pages/Landing.tsx;) Tj ET
+BT /F1 10.5 Tf 60 481.00 Td (- src/pages/PlanoAddons.tsx;) Tj ET
+BT /F1 10.5 Tf 60 466.00 Td (- src/pages/Planos.tsx;) Tj ET
+BT /F1 10.5 Tf 60 451.00 Td (- src/pages/Regras.tsx;) Tj ET
+BT /F1 10.5 Tf 60 436.00 Td (- supabase/migrations/20260603100000_multi_cnpj_commercial_limits.sql.) Tj ET
+BT /F2 15 Tf 48 399.00 Td (9. Checklist Final Honesto) Tj ET
+BT /F1 10.5 Tf 60 372.00 Td (- [~] Cliente pode cadastrar múltiplos CNPJs/empresas no código.) Tj ET
+BT /F1 10.5 Tf 60 357.00 Td (- [~] Plano permite configurar quantidade de CNPJs incluídos.) Tj ET
+BT /F1 10.5 Tf 60 342.00 Td (- [~] Plano permite configurar preço por CNPJ extra via add-on.) Tj ET
+BT /F1 10.5 Tf 60 327.00 Td (- [~] Sistema bloqueia CNPJ extra acima do limite via RPC preparada.) Tj ET
+BT /F1 10.5 Tf 60 312.00 Td (- [~] Cliente consegue solicitar compra de CNPJ extra como transação pendente.) Tj ET
+BT /F1 10.5 Tf 60 297.00 Td (- [~] CNPJ extra pode ser mensal.) Tj ET
+BT /F1 10.5 Tf 60 282.00 Td (- [~] CNPJ extra pode ser trimestral.) Tj ET
+BT /F1 10.5 Tf 60 267.00 Td (- [~] CNPJ extra pode ser semestral.) Tj ET
+BT /F1 10.5 Tf 60 252.00 Td (- [~] CNPJ extra pode ser anual.) Tj ET
+BT /F1 10.5 Tf 60 237.00 Td (- [~] CNPJ extra pode ser vitalício.) Tj ET
+BT /F1 10.5 Tf 60 222.00 Td (- [~] CNPJ extra pode ser add-on.) Tj ET
+BT /F1 10.5 Tf 60 207.00 Td (- [~] CNPJ extra pode ser upsell/order bump estruturalmente.) Tj ET
+BT /F1 10.5 Tf 60 192.00 Td (- [~] Checkout registra CNPJ extra com metadata tipada.) Tj ET
+BT /F1 10.5 Tf 60 177.00 Td (- [~] Gateway é resolvido pela estrutura multigateway no código.) Tj ET
+BT /F1 10.5 Tf 60 162.00 Td (- [x] CNPJ extra não é liberado antes de pagamento confirmado ou aprovação.) Tj ET
+BT /F1 10.5 Tf 60 147.00 Td (- [~] Backend bloqueia cadastro acima do limite via RPC preparada.) Tj ET
+BT /F1 10.5 Tf 60 132.00 Td (- [~] Frontend mostra limite usado e disponível na tela Empresas.) Tj ET
+BT /F1 10.5 Tf 60 117.00 Td (- [~] Meu Plano mostra add-ons; detalhamento completo de CNPJs extras ainda parcial.) Tj ET
+BT /F1 10.5 Tf 60 102.00 Td (- [~] Landing reflete CNPJs incluídos por plano quando configurados.) Tj ET
+BT /F1 10.5 Tf 60 87.00 Td (- [~] Landing reflete rótulos de CNPJ extra quando configurados.) Tj ET
+BT /F1 10.5 Tf 60 72.00 Td (- [~] Auditoria registra tentativa bloqueada/cadastro no código.) Tj ET
+BT /F1 10.5 Tf 60 57.00 Td (- [ ] Relatórios comerciais de receita com CNPJ extra completos.) Tj ET
+endstream
+endobj
+18 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 17 0 R >>
+endobj
+19 0 obj
+<< /Length 3669 >>
+stream
+BT /F1 10.5 Tf 60 796.00 Td (- [~] Receita/despesa permite escolher CNPJ via modal de lançamentos.) Tj ET
+BT /F1 10.5 Tf 60 781.00 Td (- [~] Recorrência/parcelamento mantêm empresa_id existente.) Tj ET
+BT /F1 10.5 Tf 60 766.00 Td (- [ ] Importação CSV/OFX com escolha explícita de CNPJ validada.) Tj ET
+BT /F1 10.5 Tf 60 751.00 Td (- [~] Conta bancária pertence a um CNPJ pelo campo empresa_id.) Tj ET
+BT /F1 10.5 Tf 60 736.00 Td (- [~] Conciliação respeita empresa_id da conta no código existente, não validada em) Tj ET
+BT /F1 10.5 Tf 60 721.00 Td (runtime.) Tj ET
+BT /F1 10.5 Tf 60 706.00 Td (- [~] Dashboard possui visão consolidada.) Tj ET
+BT /F1 10.5 Tf 60 691.00 Td (- [~] Dashboard possui visão por CNPJ.) Tj ET
+BT /F1 10.5 Tf 60 676.00 Td (- [~] Dashboard permite todas/uma/múltiplas empresas pelo filtro global.) Tj ET
+BT /F1 10.5 Tf 60 661.00 Td (- [~] Cards, gráficos e tabelas do Dashboard usam empresas selecionadas no código.) Tj ET
+BT /F1 10.5 Tf 60 646.00 Td (- [~] Fluxo de Caixa possui visão consolidada por seleção.) Tj ET
+BT /F1 10.5 Tf 60 631.00 Td (- [~] Fluxo de Caixa aceita múltiplas empresas selecionadas.) Tj ET
+BT /F1 10.5 Tf 60 616.00 Td (- [~] DRE possui visão consolidada por seleção.) Tj ET
+BT /F1 10.5 Tf 60 601.00 Td (- [~] DRE aceita múltiplas empresas selecionadas.) Tj ET
+BT /F1 10.5 Tf 60 586.00 Td (- [~] BI aceita filtro de múltiplas empresas.) Tj ET
+BT /F1 10.5 Tf 60 571.00 Td (- [~] Exportação do Fluxo de Caixa respeita escopo selecionado.) Tj ET
+BT /F1 10.5 Tf 60 556.00 Td (- [~] Permissões por CNPJ são respeitadas no contexto/frontend.) Tj ET
+BT /F1 10.5 Tf 60 541.00 Td (- [!] Backend/RLS por CNPJ não validado em banco aplicado.) Tj ET
+BT /F1 10.5 Tf 60 526.00 Td (- [~] Site de vendas reflete quantidade de CNPJs incluídos por plano no código.) Tj ET
+BT /F1 10.5 Tf 60 511.00 Td (- [x] npm run format passou.) Tj ET
+BT /F1 10.5 Tf 60 496.00 Td (- [x] npm run lint passou sem erros.) Tj ET
+BT /F1 10.5 Tf 60 481.00 Td (- [x] npm run typecheck passou.) Tj ET
+BT /F1 10.5 Tf 60 466.00 Td (- [x] npm run build passou.) Tj ET
+BT /F1 10.5 Tf 60 451.00 Td (- [x] npm test passou.) Tj ET
+BT /F1 10.5 Tf 60 436.00 Td (- [~] Warnings remanescentes documentados.) Tj ET
+BT /F1 10.5 Tf 60 421.00 Td (- [~] Vulnerabilidades npm reduzidas e pendências documentadas.) Tj ET
+BT /F1 10.5 Tf 60 406.00 Td (- [!] Migrations bloqueadas por ambiente/credencial.) Tj ET
+BT /F1 10.5 Tf 60 391.00 Td (- [!] Supabase types bloqueados por ausência de token.) Tj ET
+BT /F1 10.5 Tf 60 376.00 Td (- [!] Validação visual/browser não executada.) Tj ET
+BT /F1 10.5 Tf 48 346.00 Td (Legenda:) Tj ET
+BT /F1 10.5 Tf 60 319.00 Td (- [x] concluído e validado;) Tj ET
+BT /F1 10.5 Tf 60 304.00 Td (- [~] parcialmente concluído ou validado por código/build;) Tj ET
+BT /F1 10.5 Tf 60 289.00 Td (- [ ] pendente;) Tj ET
+BT /F1 10.5 Tf 60 274.00 Td (- [!] bloqueado por dependência externa ou limitação de ambiente.) Tj ET
+BT /F2 15 Tf 48 237.00 Td (10. Status Final de Aceite) Tj ET
+BT /F1 10.5 Tf 48 207.00 Td (Data: 2026-06-03.) Tj ET
+BT /F1 10.5 Tf 48 177.00 Td (Aceite técnico por comandos:) Tj ET
+BT /F1 10.5 Tf 60 150.00 Td (- [x] npm run format passou.) Tj ET
+BT /F1 10.5 Tf 60 135.00 Td (- [x] npm run lint passou sem erros.) Tj ET
+BT /F1 10.5 Tf 60 120.00 Td (- [x] npm run typecheck passou.) Tj ET
+BT /F1 10.5 Tf 60 105.00 Td (- [x] npm run build passou.) Tj ET
+BT /F1 10.5 Tf 60 90.00 Td (- [x] npm test passou com 5 arquivos e 15 testes.) Tj ET
+BT /F1 10.5 Tf 60 75.00 Td (- [x] Busca por any, as any, as unknown as, @ts-ignore e @ts-expect-error não) Tj ET
+BT /F1 10.5 Tf 60 60.00 Td (encontrou uso técnico indevido nos escopos verificados.) Tj ET
+endstream
+endobj
+20 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 19 0 R >>
+endobj
+21 0 obj
+<< /Length 3311 >>
+stream
+BT /F1 10.5 Tf 48 796.00 Td (Validado por código/build/test, não por banco real:) Tj ET
+BT /F1 10.5 Tf 60 769.00 Td (- [~] multigateway estrutural;) Tj ET
+BT /F1 10.5 Tf 60 754.00 Td (- [~] checkout pendente sem liberação falsa;) Tj ET
+BT /F1 10.5 Tf 60 739.00 Td (- [~] planos, limites, add-ons, upsells e order bumps;) Tj ET
+BT /F1 10.5 Tf 60 724.00 Td (- [~] armazenamento como recurso comercial;) Tj ET
+BT /F1 10.5 Tf 60 709.00 Td (- [~] multi-CNPJ e filtro global multiempresa;) Tj ET
+BT /F1 10.5 Tf 60 694.00 Td (- [~] Dashboard, Fluxo de Caixa, DRE e BI com escopo multiempresa;) Tj ET
+BT /F1 10.5 Tf 60 679.00 Td (- [~] CNPJ extra como recurso comercial;) Tj ET
+BT /F1 10.5 Tf 60 664.00 Td (- [~] CPF/CNPJ/telefone/e-mail/CEP e lookups testados com mock.) Tj ET
+BT /F1 10.5 Tf 48 634.00 Td (Validado em banco:) Tj ET
+BT /F1 10.5 Tf 60 607.00 Td (- [ ] não validado; migrations não foram aplicadas.) Tj ET
+BT /F1 10.5 Tf 48 577.00 Td (Validado em browser/runtime:) Tj ET
+BT /F1 10.5 Tf 60 550.00 Td (- [ ] não validado; sem banco/migrations aplicadas e sem validação visual executada) Tj ET
+BT /F1 10.5 Tf 60 535.00 Td (nesta rodada.) Tj ET
+BT /F1 10.5 Tf 48 505.00 Td (Bloqueado por credencial/ambiente:) Tj ET
+BT /F1 10.5 Tf 60 478.00 Td (- [!] Docker não existe no ambiente, então Supabase local/migrations não foram) Tj ET
+BT /F1 10.5 Tf 60 463.00 Td (aplicados.) Tj ET
+BT /F1 10.5 Tf 60 448.00 Td (- [!] SUPABASE_ACCESS_TOKEN não existe, então supabase gen types falhou e os types não) Tj ET
+BT /F1 10.5 Tf 60 433.00 Td (foram regenerados via CLI.) Tj ET
+BT /F1 10.5 Tf 60 418.00 Td (- [!] Gateway real e webhooks reais seguem pendentes por falta de) Tj ET
+BT /F1 10.5 Tf 60 403.00 Td (credenciais/provedores configurados.) Tj ET
+BT /F1 10.5 Tf 60 388.00 Td (- [!] Scheduler real segue pendente por falta de deploy/cron validado.) Tj ET
+BT /F1 10.5 Tf 60 373.00 Td (- [!] MFA/TOTP runtime segue pendente por falta de validação real no Supabase Auth.) Tj ET
+BT /F1 10.5 Tf 60 358.00 Td (- [!] Supabase Storage/buckets reais seguem pendentes.) Tj ET
+BT /F1 10.5 Tf 48 328.00 Td (Warnings e vulnerabilidades aceitos/documentados:) Tj ET
+BT /F1 10.5 Tf 60 301.00 Td (- [~] 11 warnings react-refresh/only-export-components permanecem em) Tj ET
+BT /F1 10.5 Tf 60 286.00 Td (componentes/contextos compartilhados.) Tj ET
+BT /F1 10.5 Tf 60 271.00 Td (- [~] 3 vulnerabilidades npm permanecem porque a correção indicada exige npm audit fix) Tj ET
+BT /F1 10.5 Tf 60 256.00 Td (--force com upgrades breaking de Vite/Vitest.) Tj ET
+BT /F1 10.5 Tf 60 241.00 Td (- [~] build mantém warning de chunk principal acima de 500 kB.) Tj ET
+BT /F1 10.5 Tf 60 226.00 Td (- [~] Browserslist/caniuse-lite continua desatualizado; tentativa de atualização) Tj ET
+BT /F1 10.5 Tf 60 211.00 Td (falhou porque a ferramenta tentou usar bun, ausente no ambiente.) Tj ET
+BT /F1 10.5 Tf 48 181.00 Td (Conclusão de aceite:) Tj ET
+BT /F1 10.5 Tf 60 154.00 Td (- O ciclo de desenvolvimento foi encerrado com validação técnica local aprovada.) Tj ET
+BT /F1 10.5 Tf 60 139.00 Td (- O sistema não deve ser considerado validado em produção até aplicar migrations,) Tj ET
+BT /F1 10.5 Tf 60 124.00 Td (regenerar types reais, configurar credenciais externas e validar runtime/browser com) Tj ET
+BT /F1 10.5 Tf 60 109.00 Td (banco aplicado.) Tj ET
+endstream
+endobj
+22 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 21 0 R >>
+endobj
+xref
+0 23
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000176 00000 n 
+0000000273 00000 n 
+0000000375 00000 n 
+0000003425 00000 n 
+0000003561 00000 n 
+0000005983 00000 n 
+0000006119 00000 n 
+0000008122 00000 n 
+0000008259 00000 n 
+0000010395 00000 n 
+0000010533 00000 n 
+0000013319 00000 n 
+0000013457 00000 n 
+0000016740 00000 n 
+0000016878 00000 n 
+0000020717 00000 n 
+0000020855 00000 n 
+0000024577 00000 n 
+0000024715 00000 n 
+0000028079 00000 n 
+trailer
+<< /Size 23 /Root 1 0 R >>
+startxref
+28217
+%%EOF

@@ -1,0 +1,44 @@
+# CLIVUS — Manifesto da Entrega Completa
+
+Esta pasta contém a entrega solicitada:
+
+1. Documentação completa do usuário em MD e PDF.
+2. Documentação completa do desenvolvedor em MD e PDF.
+3. Sumário detalhado de módulos e funcionalidades em MD e PDF.
+4. Projeto/código-fonte completo em ZIP.
+5. Relatórios técnicos finais em MD e PDF.
+
+## Estrutura
+
+- `documentacao/CLIVUS-Documentacao-Usuario.md`
+- `documentacao/CLIVUS-Documentacao-Usuario.pdf`
+- `documentacao/CLIVUS-Documentacao-Desenvolvedor.md`
+- `documentacao/CLIVUS-Documentacao-Desenvolvedor.pdf`
+- `documentacao/CLIVUS-Sumario-Modulos-Funcionalidades.md`
+- `documentacao/CLIVUS-Sumario-Modulos-Funcionalidades.pdf`
+- `documentacao/README_COMERCIAL_SAAS.md`
+- `documentacao/README_COMERCIAL_SAAS.pdf`
+- `documentacao/RELATORIO_VALIDACAO_FINAL.md`
+- `documentacao/RELATORIO_VALIDACAO_FINAL.pdf`
+- `documentacao/RELATORIO_REESTRUTURACAO_COMERCIAL_SAAS.md`
+- `documentacao/RELATORIO_REESTRUTURACAO_COMERCIAL_SAAS.pdf`
+- `documentacao/RELATORIO_CORRECOES_TECNICAS.md`
+- `documentacao/RELATORIO_CORRECOES_TECNICAS.pdf`
+- `projeto/clivus-source-completo.zip`
+
+## Observações Técnicas
+
+O código-fonte foi validado localmente com:
+
+- `npm run format`;
+- `npm run lint`;
+- `npm run typecheck`;
+- `npm run build`;
+- `npm test`.
+
+Pendências externas documentadas:
+
+- migrations não aplicadas sem Docker/Supabase real;
+- types Supabase não regenerados sem `SUPABASE_ACCESS_TOKEN`;
+- gateways/webhooks/scheduler/MFA runtime/Supabase Storage dependem de ambiente e credenciais reais.
+

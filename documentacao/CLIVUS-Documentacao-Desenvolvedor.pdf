@@ -1,0 +1,477 @@
+%PDF-1.4
+%âãÏÓ
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [6 0 R 8 0 R 10 0 R 12 0 R 14 0 R 16 0 R 18 0 R 20 0 R 22 0 R 24 0 R] /Count 10 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Length 2612 >>
+stream
+BT /F2 20 Tf 48 781.00 Td (CLIVUS - Sumário Detalhado de Módulos e Funcionalidades) Tj ET
+BT /F2 15 Tf 48 744.00 Td (1. Dashboard) Tj ET
+BT /F1 10.5 Tf 48 714.00 Td (Funcionalidades:) Tj ET
+BT /F1 10.5 Tf 60 687.00 Td (- visão consolidada de receitas e despesas;) Tj ET
+BT /F1 10.5 Tf 60 672.00 Td (- cards de indicadores financeiros;) Tj ET
+BT /F1 10.5 Tf 60 657.00 Td (- contas a pagar e receber por dia, semana e mês;) Tj ET
+BT /F1 10.5 Tf 60 642.00 Td (- gráficos de fluxo de caixa;) Tj ET
+BT /F1 10.5 Tf 60 627.00 Td (- evolução de saldo;) Tj ET
+BT /F1 10.5 Tf 60 612.00 Td (- ranking de categorias;) Tj ET
+BT /F1 10.5 Tf 60 597.00 Td (- comparação PF/PJ;) Tj ET
+BT /F1 10.5 Tf 60 582.00 Td (- visão por empresa/CNPJ;) Tj ET
+BT /F1 10.5 Tf 60 567.00 Td (- respeito ao filtro global multiempresa.) Tj ET
+BT /F2 15 Tf 48 530.00 Td (2. Multi-CNPJ e Empresas) Tj ET
+BT /F1 10.5 Tf 48 500.00 Td (Funcionalidades:) Tj ET
+BT /F1 10.5 Tf 60 473.00 Td (- cadastro de empresas PJ;) Tj ET
+BT /F1 10.5 Tf 60 458.00 Td (- cadastro de entidades PF;) Tj ET
+BT /F1 10.5 Tf 60 443.00 Td (- validação de CNPJ e CPF;) Tj ET
+BT /F1 10.5 Tf 60 428.00 Td (- busca de dados por CNPJ quando API estiver disponível;) Tj ET
+BT /F1 10.5 Tf 60 413.00 Td (- bloqueio de documento duplicado no ambiente;) Tj ET
+BT /F1 10.5 Tf 60 398.00 Td (- vínculo usuário-empresa;) Tj ET
+BT /F1 10.5 Tf 60 383.00 Td (- filtro global multiempresa;) Tj ET
+BT /F1 10.5 Tf 60 368.00 Td (- seleção de todas, uma ou múltiplas empresas;) Tj ET
+BT /F1 10.5 Tf 60 353.00 Td (- CNPJ extra como recurso comercial;) Tj ET
+BT /F1 10.5 Tf 60 338.00 Td (- limite de CNPJs por plano;) Tj ET
+BT /F1 10.5 Tf 60 323.00 Td (- RPC preparada para validar limite de CNPJs.) Tj ET
+BT /F2 15 Tf 48 286.00 Td (3. Lançamentos) Tj ET
+BT /F1 10.5 Tf 48 256.00 Td (Funcionalidades:) Tj ET
+BT /F1 10.5 Tf 60 229.00 Td (- receitas;) Tj ET
+BT /F1 10.5 Tf 60 214.00 Td (- despesas;) Tj ET
+BT /F1 10.5 Tf 60 199.00 Td (- transferências;) Tj ET
+BT /F1 10.5 Tf 60 184.00 Td (- classificação PF/PJ;) Tj ET
+BT /F1 10.5 Tf 60 169.00 Td (- escolha de empresa/CNPJ no lançamento;) Tj ET
+BT /F1 10.5 Tf 60 154.00 Td (- vínculo com conta financeira;) Tj ET
+BT /F1 10.5 Tf 60 139.00 Td (- vínculo com conta contábil;) Tj ET
+BT /F1 10.5 Tf 60 124.00 Td (- vínculo com cliente/fornecedor;) Tj ET
+BT /F1 10.5 Tf 60 109.00 Td (- centro de custo;) Tj ET
+BT /F1 10.5 Tf 60 94.00 Td (- projeto;) Tj ET
+BT /F1 10.5 Tf 60 79.00 Td (- parcelamento;) Tj ET
+BT /F1 10.5 Tf 60 64.00 Td (- status pendente, pago, atrasado e cancelado;) Tj ET
+BT /F1 10.5 Tf 60 49.00 Td (- auditoria de criação/alteração.) Tj ET
+endstream
+endobj
+6 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 5 0 R >>
+endobj
+7 0 obj
+<< /Length 2147 >>
+stream
+BT /F2 15 Tf 48 796.00 Td (4. Contas a Pagar) Tj ET
+BT /F1 10.5 Tf 48 766.00 Td (Funcionalidades:) Tj ET
+BT /F1 10.5 Tf 60 739.00 Td (- listagem de despesas;) Tj ET
+BT /F1 10.5 Tf 60 724.00 Td (- filtros;) Tj ET
+BT /F1 10.5 Tf 60 709.00 Td (- controle de status;) Tj ET
+BT /F1 10.5 Tf 60 694.00 Td (- parcelas;) Tj ET
+BT /F1 10.5 Tf 60 679.00 Td (- marcação de pagamento;) Tj ET
+BT /F1 10.5 Tf 60 664.00 Td (- vínculo por empresa_id.) Tj ET
+BT /F2 15 Tf 48 627.00 Td (5. Contas a Receber) Tj ET
+BT /F1 10.5 Tf 48 597.00 Td (Funcionalidades:) Tj ET
+BT /F1 10.5 Tf 60 570.00 Td (- listagem de receitas;) Tj ET
+BT /F1 10.5 Tf 60 555.00 Td (- filtros;) Tj ET
+BT /F1 10.5 Tf 60 540.00 Td (- controle de status;) Tj ET
+BT /F1 10.5 Tf 60 525.00 Td (- parcelas;) Tj ET
+BT /F1 10.5 Tf 60 510.00 Td (- marcação de recebimento;) Tj ET
+BT /F1 10.5 Tf 60 495.00 Td (- vínculo por empresa_id.) Tj ET
+BT /F2 15 Tf 48 458.00 Td (6. Fluxo de Caixa) Tj ET
+BT /F1 10.5 Tf 48 428.00 Td (Funcionalidades:) Tj ET
+BT /F1 10.5 Tf 60 401.00 Td (- entradas previstas;) Tj ET
+BT /F1 10.5 Tf 60 386.00 Td (- saídas previstas;) Tj ET
+BT /F1 10.5 Tf 60 371.00 Td (- entradas realizadas;) Tj ET
+BT /F1 10.5 Tf 60 356.00 Td (- saídas realizadas;) Tj ET
+BT /F1 10.5 Tf 60 341.00 Td (- saldo previsto;) Tj ET
+BT /F1 10.5 Tf 60 326.00 Td (- saldo realizado;) Tj ET
+BT /F1 10.5 Tf 60 311.00 Td (- contas vencidas;) Tj ET
+BT /F1 10.5 Tf 60 296.00 Td (- agrupamento por dia;) Tj ET
+BT /F1 10.5 Tf 60 281.00 Td (- agrupamento por semana;) Tj ET
+BT /F1 10.5 Tf 60 266.00 Td (- agrupamento por mês;) Tj ET
+BT /F1 10.5 Tf 60 251.00 Td (- gráfico combinado;) Tj ET
+BT /F1 10.5 Tf 60 236.00 Td (- tabela analítica;) Tj ET
+BT /F1 10.5 Tf 60 221.00 Td (- exportação CSV;) Tj ET
+BT /F1 10.5 Tf 60 206.00 Td (- filtro multiempresa.) Tj ET
+BT /F2 15 Tf 48 169.00 Td (7. DRE) Tj ET
+BT /F1 10.5 Tf 48 139.00 Td (Funcionalidades:) Tj ET
+BT /F1 10.5 Tf 60 112.00 Td (- DRE por competência;) Tj ET
+BT /F1 10.5 Tf 60 97.00 Td (- DRE por caixa;) Tj ET
+BT /F1 10.5 Tf 60 82.00 Td (- período inicial/final;) Tj ET
+BT /F1 10.5 Tf 60 67.00 Td (- receitas;) Tj ET
+BT /F1 10.5 Tf 60 52.00 Td (- custos;) Tj ET
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 7 0 R >>
+endobj
+9 0 obj
+<< /Length 2216 >>
+stream
+BT /F1 10.5 Tf 60 796.00 Td (- despesas;) Tj ET
+BT /F1 10.5 Tf 60 781.00 Td (- investimentos;) Tj ET
+BT /F1 10.5 Tf 60 766.00 Td (- lucro bruto;) Tj ET
+BT /F1 10.5 Tf 60 751.00 Td (- lucro líquido;) Tj ET
+BT /F1 10.5 Tf 60 736.00 Td (- margem;) Tj ET
+BT /F1 10.5 Tf 60 721.00 Td (- consolidação de múltiplas empresas selecionadas.) Tj ET
+BT /F2 15 Tf 48 684.00 Td (8. BI Personalizável) Tj ET
+BT /F1 10.5 Tf 48 654.00 Td (Funcionalidades:) Tj ET
+BT /F1 10.5 Tf 60 627.00 Td (- painéis salvos;) Tj ET
+BT /F1 10.5 Tf 60 612.00 Td (- dimensões por mês, tipo, conta, centro de custo, projeto e pessoa;) Tj ET
+BT /F1 10.5 Tf 60 597.00 Td (- métricas por valor total ou quantidade;) Tj ET
+BT /F1 10.5 Tf 60 582.00 Td (- gráfico de barras;) Tj ET
+BT /F1 10.5 Tf 60 567.00 Td (- gráfico de linhas;) Tj ET
+BT /F1 10.5 Tf 60 552.00 Td (- gráfico de pizza;) Tj ET
+BT /F1 10.5 Tf 60 537.00 Td (- filtro por tipo de lançamento;) Tj ET
+BT /F1 10.5 Tf 60 522.00 Td (- filtro por período;) Tj ET
+BT /F1 10.5 Tf 60 507.00 Td (- escopo multiempresa.) Tj ET
+BT /F2 15 Tf 48 470.00 Td (9. Contas Financeiras) Tj ET
+BT /F1 10.5 Tf 48 440.00 Td (Funcionalidades:) Tj ET
+BT /F1 10.5 Tf 60 413.00 Td (- cadastro de contas bancárias/financeiras;) Tj ET
+BT /F1 10.5 Tf 60 398.00 Td (- vínculo com empresa/CNPJ;) Tj ET
+BT /F1 10.5 Tf 60 383.00 Td (- status ativo;) Tj ET
+BT /F1 10.5 Tf 60 368.00 Td (- uso em lançamentos;) Tj ET
+BT /F1 10.5 Tf 60 353.00 Td (- base para conciliação.) Tj ET
+BT /F2 15 Tf 48 316.00 Td (10. Plano de Contas) Tj ET
+BT /F1 10.5 Tf 48 286.00 Td (Funcionalidades:) Tj ET
+BT /F1 10.5 Tf 60 259.00 Td (- contas contábeis;) Tj ET
+BT /F1 10.5 Tf 60 244.00 Td (- tipos de conta;) Tj ET
+BT /F1 10.5 Tf 60 229.00 Td (- categorias para receitas/despesas;) Tj ET
+BT /F1 10.5 Tf 60 214.00 Td (- vínculo com empresa;) Tj ET
+BT /F1 10.5 Tf 60 199.00 Td (- uso em DRE e BI.) Tj ET
+BT /F2 15 Tf 48 162.00 Td (11. Conciliação) Tj ET
+BT /F1 10.5 Tf 48 132.00 Td (Funcionalidades:) Tj ET
+BT /F1 10.5 Tf 60 105.00 Td (- importação de extrato;) Tj ET
+BT /F1 10.5 Tf 60 90.00 Td (- conciliação por conta financeira;) Tj ET
+BT /F1 10.5 Tf 60 75.00 Td (- tentativa de match;) Tj ET
+BT /F1 10.5 Tf 60 60.00 Td (- vínculo por empresa;) Tj ET
+endstream
+endobj
+10 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 9 0 R >>
+endobj
+11 0 obj
+<< /Length 1923 >>
+stream
+BT /F1 10.5 Tf 60 796.00 Td (- preparação para CSV/OFX.) Tj ET
+BT /F2 15 Tf 48 759.00 Td (12. Recorrências) Tj ET
+BT /F1 10.5 Tf 48 729.00 Td (Funcionalidades:) Tj ET
+BT /F1 10.5 Tf 60 702.00 Td (- lançamentos recorrentes;) Tj ET
+BT /F1 10.5 Tf 60 687.00 Td (- geração de recorrências;) Tj ET
+BT /F1 10.5 Tf 60 672.00 Td (- vínculo com conta, categoria, pessoa, centro de custo e projeto;) Tj ET
+BT /F1 10.5 Tf 60 657.00 Td (- preservação de empresa_id.) Tj ET
+BT /F2 15 Tf 48 620.00 Td (13. Pessoas) Tj ET
+BT /F1 10.5 Tf 48 590.00 Td (Funcionalidades:) Tj ET
+BT /F1 10.5 Tf 60 563.00 Td (- clientes;) Tj ET
+BT /F1 10.5 Tf 60 548.00 Td (- fornecedores;) Tj ET
+BT /F1 10.5 Tf 60 533.00 Td (- documento;) Tj ET
+BT /F1 10.5 Tf 60 518.00 Td (- telefone;) Tj ET
+BT /F1 10.5 Tf 60 503.00 Td (- e-mail;) Tj ET
+BT /F1 10.5 Tf 60 488.00 Td (- CEP/endereço;) Tj ET
+BT /F1 10.5 Tf 60 473.00 Td (- aniversários;) Tj ET
+BT /F1 10.5 Tf 60 458.00 Td (- histórico financeiro conforme vínculos.) Tj ET
+BT /F2 15 Tf 48 421.00 Td (14. Leads e CRM) Tj ET
+BT /F1 10.5 Tf 48 391.00 Td (Funcionalidades:) Tj ET
+BT /F1 10.5 Tf 60 364.00 Td (- leads;) Tj ET
+BT /F1 10.5 Tf 60 349.00 Td (- etapas/funis;) Tj ET
+BT /F1 10.5 Tf 60 334.00 Td (- movimentação de leads;) Tj ET
+BT /F1 10.5 Tf 60 319.00 Td (- vínculo com pessoa;) Tj ET
+BT /F1 10.5 Tf 60 304.00 Td (- vínculo por empresa.) Tj ET
+BT /F2 15 Tf 48 267.00 Td (15. Projetos) Tj ET
+BT /F1 10.5 Tf 48 237.00 Td (Funcionalidades:) Tj ET
+BT /F1 10.5 Tf 60 210.00 Td (- cadastro de projetos;) Tj ET
+BT /F1 10.5 Tf 60 195.00 Td (- status ativo;) Tj ET
+BT /F1 10.5 Tf 60 180.00 Td (- uso em lançamentos, tarefas, BI e relatórios.) Tj ET
+BT /F2 15 Tf 48 143.00 Td (16. Tarefas) Tj ET
+BT /F1 10.5 Tf 48 113.00 Td (Funcionalidades:) Tj ET
+BT /F1 10.5 Tf 60 86.00 Td (- tarefas por empresa;) Tj ET
+BT /F1 10.5 Tf 60 71.00 Td (- associação a projetos;) Tj ET
+BT /F1 10.5 Tf 60 56.00 Td (- ordenação;) Tj ET
+endstream
+endobj
+12 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 11 0 R >>
+endobj
+13 0 obj
+<< /Length 1839 >>
+stream
+BT /F1 10.5 Tf 60 796.00 Td (- gestão operacional.) Tj ET
+BT /F2 15 Tf 48 759.00 Td (17. Produtos) Tj ET
+BT /F1 10.5 Tf 48 729.00 Td (Funcionalidades:) Tj ET
+BT /F1 10.5 Tf 60 702.00 Td (- cadastro de produtos;) Tj ET
+BT /F1 10.5 Tf 60 687.00 Td (- preço/custos conforme tela;) Tj ET
+BT /F1 10.5 Tf 60 672.00 Td (- vínculo com empresa;) Tj ET
+BT /F1 10.5 Tf 60 657.00 Td (- suporte a precificação.) Tj ET
+BT /F2 15 Tf 48 620.00 Td (18. Funcionários) Tj ET
+BT /F1 10.5 Tf 48 590.00 Td (Funcionalidades:) Tj ET
+BT /F1 10.5 Tf 60 563.00 Td (- cadastro de funcionários;) Tj ET
+BT /F1 10.5 Tf 60 548.00 Td (- dados trabalhistas;) Tj ET
+BT /F1 10.5 Tf 60 533.00 Td (- cálculo de custo;) Tj ET
+BT /F1 10.5 Tf 60 518.00 Td (- vínculo com empresa.) Tj ET
+BT /F2 15 Tf 48 481.00 Td (19. Precificação) Tj ET
+BT /F1 10.5 Tf 48 451.00 Td (Funcionalidades:) Tj ET
+BT /F1 10.5 Tf 60 424.00 Td (- simulações;) Tj ET
+BT /F1 10.5 Tf 60 409.00 Td (- custos;) Tj ET
+BT /F1 10.5 Tf 60 394.00 Td (- margens;) Tj ET
+BT /F1 10.5 Tf 60 379.00 Td (- cálculo de preço;) Tj ET
+BT /F1 10.5 Tf 60 364.00 Td (- vínculo com empresa.) Tj ET
+BT /F2 15 Tf 48 327.00 Td (20. Planejamento) Tj ET
+BT /F1 10.5 Tf 48 297.00 Td (Funcionalidades:) Tj ET
+BT /F1 10.5 Tf 60 270.00 Td (- metas;) Tj ET
+BT /F1 10.5 Tf 60 255.00 Td (- planejamento financeiro;) Tj ET
+BT /F1 10.5 Tf 60 240.00 Td (- ano/mês;) Tj ET
+BT /F1 10.5 Tf 60 225.00 Td (- vínculo com contas contábeis;) Tj ET
+BT /F1 10.5 Tf 60 210.00 Td (- vínculo por empresa.) Tj ET
+BT /F2 15 Tf 48 173.00 Td (21. Agenda) Tj ET
+BT /F1 10.5 Tf 48 143.00 Td (Funcionalidades:) Tj ET
+BT /F1 10.5 Tf 60 116.00 Td (- eventos;) Tj ET
+BT /F1 10.5 Tf 60 101.00 Td (- vencimentos;) Tj ET
+BT /F1 10.5 Tf 60 86.00 Td (- contas associadas;) Tj ET
+BT /F1 10.5 Tf 60 71.00 Td (- integração Google Calendar preparada por Edge Functions.) Tj ET
+endstream
+endobj
+14 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 13 0 R >>
+endobj
+15 0 obj
+<< /Length 2112 >>
+stream
+BT /F2 15 Tf 48 796.00 Td (22. Aniversariantes) Tj ET
+BT /F1 10.5 Tf 48 766.00 Td (Funcionalidades:) Tj ET
+BT /F1 10.5 Tf 60 739.00 Td (- aniversariantes do dia/mês;) Tj ET
+BT /F1 10.5 Tf 60 724.00 Td (- clientes/fornecedores/pessoas;) Tj ET
+BT /F1 10.5 Tf 60 709.00 Td (- estrutura de lembretes/alertas preparada.) Tj ET
+BT /F2 15 Tf 48 672.00 Td (23. Alertas) Tj ET
+BT /F1 10.5 Tf 48 642.00 Td (Funcionalidades:) Tj ET
+BT /F1 10.5 Tf 60 615.00 Td (- alertas inteligentes;) Tj ET
+BT /F1 10.5 Tf 60 600.00 Td (- severidade;) Tj ET
+BT /F1 10.5 Tf 60 585.00 Td (- status lido/não lido;) Tj ET
+BT /F1 10.5 Tf 60 570.00 Td (- análise manual;) Tj ET
+BT /F1 10.5 Tf 60 555.00 Td (- funções operacionais preparadas;) Tj ET
+BT /F1 10.5 Tf 60 540.00 Td (- scheduler pendente de deploy/cron.) Tj ET
+BT /F2 15 Tf 48 503.00 Td (24. Regras Automáticas) Tj ET
+BT /F1 10.5 Tf 48 473.00 Td (Funcionalidades:) Tj ET
+BT /F1 10.5 Tf 60 446.00 Td (- regras de lançamento;) Tj ET
+BT /F1 10.5 Tf 60 431.00 Td (- condições;) Tj ET
+BT /F1 10.5 Tf 60 416.00 Td (- prioridade;) Tj ET
+BT /F1 10.5 Tf 60 401.00 Td (- classificação por conta, centro de custo e projeto;) Tj ET
+BT /F1 10.5 Tf 60 386.00 Td (- aplicação por função SQL.) Tj ET
+BT /F2 15 Tf 48 349.00 Td (25. Planos Comerciais) Tj ET
+BT /F1 10.5 Tf 48 319.00 Td (Funcionalidades:) Tj ET
+BT /F1 10.5 Tf 60 292.00 Td (- plano gratuito;) Tj ET
+BT /F1 10.5 Tf 60 277.00 Td (- plano mensal;) Tj ET
+BT /F1 10.5 Tf 60 262.00 Td (- plano trimestral;) Tj ET
+BT /F1 10.5 Tf 60 247.00 Td (- plano semestral;) Tj ET
+BT /F1 10.5 Tf 60 232.00 Td (- plano anual;) Tj ET
+BT /F1 10.5 Tf 60 217.00 Td (- plano vitalício;) Tj ET
+BT /F1 10.5 Tf 60 202.00 Td (- preço BRL/USD;) Tj ET
+BT /F1 10.5 Tf 60 187.00 Td (- trial;) Tj ET
+BT /F1 10.5 Tf 60 172.00 Td (- destaque;) Tj ET
+BT /F1 10.5 Tf 60 157.00 Td (- ordem;) Tj ET
+BT /F1 10.5 Tf 60 142.00 Td (- ativo/inativo;) Tj ET
+BT /F1 10.5 Tf 60 127.00 Td (- limites por recurso;) Tj ET
+BT /F1 10.5 Tf 60 112.00 Td (- módulos incluídos;) Tj ET
+BT /F1 10.5 Tf 60 97.00 Td (- funcionalidades incluídas.) Tj ET
+BT /F2 15 Tf 48 60.00 Td (26. Add-ons) Tj ET
+endstream
+endobj
+16 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 15 0 R >>
+endobj
+17 0 obj
+<< /Length 2149 >>
+stream
+BT /F1 10.5 Tf 48 796.00 Td (Funcionalidades:) Tj ET
+BT /F1 10.5 Tf 60 769.00 Td (- add-ons quantificados;) Tj ET
+BT /F1 10.5 Tf 60 754.00 Td (- usuários extras;) Tj ET
+BT /F1 10.5 Tf 60 739.00 Td (- lançamentos extras;) Tj ET
+BT /F1 10.5 Tf 60 724.00 Td (- armazenamento extra;) Tj ET
+BT /F1 10.5 Tf 60 709.00 Td (- CNPJ extra;) Tj ET
+BT /F1 10.5 Tf 60 694.00 Td (- preço mensal;) Tj ET
+BT /F1 10.5 Tf 60 679.00 Td (- preço trimestral;) Tj ET
+BT /F1 10.5 Tf 60 664.00 Td (- preço semestral;) Tj ET
+BT /F1 10.5 Tf 60 649.00 Td (- preço anual;) Tj ET
+BT /F1 10.5 Tf 60 634.00 Td (- preço vitalício;) Tj ET
+BT /F1 10.5 Tf 60 619.00 Td (- exibição em loja, checkout, upsell e order bump;) Tj ET
+BT /F1 10.5 Tf 60 604.00 Td (- transação pendente no checkout.) Tj ET
+BT /F2 15 Tf 48 567.00 Td (27. Upsells) Tj ET
+BT /F1 10.5 Tf 48 537.00 Td (Funcionalidades:) Tj ET
+BT /F1 10.5 Tf 60 510.00 Td (- ofertas comerciais;) Tj ET
+BT /F1 10.5 Tf 60 495.00 Td (- venda pós-compra ou dentro do sistema;) Tj ET
+BT /F1 10.5 Tf 60 480.00 Td (- integração estrutural com checkout;) Tj ET
+BT /F1 10.5 Tf 60 465.00 Td (- recurso premium configurável.) Tj ET
+BT /F2 15 Tf 48 428.00 Td (28. Order Bumps) Tj ET
+BT /F1 10.5 Tf 48 398.00 Td (Funcionalidades:) Tj ET
+BT /F1 10.5 Tf 60 371.00 Td (- ofertas no checkout;) Tj ET
+BT /F1 10.5 Tf 60 356.00 Td (- integração com add-ons;) Tj ET
+BT /F1 10.5 Tf 60 341.00 Td (- preço/ciclo;) Tj ET
+BT /F1 10.5 Tf 60 326.00 Td (- ordem;) Tj ET
+BT /F1 10.5 Tf 60 311.00 Td (- status ativo.) Tj ET
+BT /F2 15 Tf 48 274.00 Td (29. Loja) Tj ET
+BT /F1 10.5 Tf 48 244.00 Td (Funcionalidades:) Tj ET
+BT /F1 10.5 Tf 60 217.00 Td (- catálogo de extras;) Tj ET
+BT /F1 10.5 Tf 60 202.00 Td (- carrinho/solicitação;) Tj ET
+BT /F1 10.5 Tf 60 187.00 Td (- registro de transação pendente;) Tj ET
+BT /F1 10.5 Tf 60 172.00 Td (- sem liberação falsa antes de confirmação.) Tj ET
+BT /F2 15 Tf 48 135.00 Td (30. Assinatura / Meu Plano) Tj ET
+BT /F1 10.5 Tf 48 105.00 Td (Funcionalidades:) Tj ET
+BT /F1 10.5 Tf 60 78.00 Td (- plano atual;) Tj ET
+BT /F1 10.5 Tf 60 63.00 Td (- add-ons ativos;) Tj ET
+BT /F1 10.5 Tf 60 48.00 Td (- uso de armazenamento;) Tj ET
+endstream
+endobj
+18 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 17 0 R >>
+endobj
+19 0 obj
+<< /Length 2212 >>
+stream
+BT /F1 10.5 Tf 60 796.00 Td (- limites;) Tj ET
+BT /F1 10.5 Tf 60 781.00 Td (- contratação de extras;) Tj ET
+BT /F1 10.5 Tf 60 766.00 Td (- status pendente;) Tj ET
+BT /F1 10.5 Tf 60 751.00 Td (- estrutura para histórico comercial.) Tj ET
+BT /F2 15 Tf 48 714.00 Td (31. Armazenamento Comercial) Tj ET
+BT /F1 10.5 Tf 48 684.00 Td (Funcionalidades:) Tj ET
+BT /F1 10.5 Tf 60 657.00 Td (- limite total em MB;) Tj ET
+BT /F1 10.5 Tf 60 642.00 Td (- documentos;) Tj ET
+BT /F1 10.5 Tf 60 627.00 Td (- anexos;) Tj ET
+BT /F1 10.5 Tf 60 612.00 Td (- relatórios;) Tj ET
+BT /F1 10.5 Tf 60 597.00 Td (- importações;) Tj ET
+BT /F1 10.5 Tf 60 582.00 Td (- exportações;) Tj ET
+BT /F1 10.5 Tf 60 567.00 Td (- backups;) Tj ET
+BT /F1 10.5 Tf 60 552.00 Td (- tamanho máximo por arquivo;) Tj ET
+BT /F1 10.5 Tf 60 537.00 Td (- quantidade máxima de arquivos;) Tj ET
+BT /F1 10.5 Tf 60 522.00 Td (- upload mensal;) Tj ET
+BT /F1 10.5 Tf 60 507.00 Td (- pacotes extras;) Tj ET
+BT /F1 10.5 Tf 60 492.00 Td (- RPCs de cálculo, validação e registro.) Tj ET
+BT /F2 15 Tf 48 455.00 Td (32. Gateways e Multigateway) Tj ET
+BT /F1 10.5 Tf 48 425.00 Td (Funcionalidades:) Tj ET
+BT /F1 10.5 Tf 60 398.00 Td (- gateways configuráveis;) Tj ET
+BT /F1 10.5 Tf 60 383.00 Td (- provedores;) Tj ET
+BT /F1 10.5 Tf 60 368.00 Td (- ambiente sandbox/live;) Tj ET
+BT /F1 10.5 Tf 60 353.00 Td (- métodos suportados;) Tj ET
+BT /F1 10.5 Tf 60 338.00 Td (- roteamento por forma de pagamento;) Tj ET
+BT /F1 10.5 Tf 60 323.00 Td (- roteamento por plano/ciclo/produto/tenant;) Tj ET
+BT /F1 10.5 Tf 60 308.00 Td (- fallback;) Tj ET
+BT /F1 10.5 Tf 60 293.00 Td (- eventos/webhooks estruturais;) Tj ET
+BT /F1 10.5 Tf 60 278.00 Td (- checkout pendente.) Tj ET
+BT /F2 15 Tf 48 241.00 Td (33. Anúncios) Tj ET
+BT /F1 10.5 Tf 48 211.00 Td (Funcionalidades:) Tj ET
+BT /F1 10.5 Tf 60 184.00 Td (- anúncios próprios;) Tj ET
+BT /F1 10.5 Tf 60 169.00 Td (- slots;) Tj ET
+BT /F1 10.5 Tf 60 154.00 Td (- segmentação;) Tj ET
+BT /F1 10.5 Tf 60 139.00 Td (- clique/impressão;) Tj ET
+BT /F1 10.5 Tf 60 124.00 Td (- plano com ou sem anúncios;) Tj ET
+BT /F1 10.5 Tf 60 109.00 Td (- estrutura comercial para monetização.) Tj ET
+BT /F2 15 Tf 48 72.00 Td (34. Segurança, Usuários e Perfis) Tj ET
+endstream
+endobj
+20 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 19 0 R >>
+endobj
+21 0 obj
+<< /Length 2149 >>
+stream
+BT /F1 10.5 Tf 48 796.00 Td (Funcionalidades:) Tj ET
+BT /F1 10.5 Tf 60 769.00 Td (- usuários;) Tj ET
+BT /F1 10.5 Tf 60 754.00 Td (- vínculos com empresas;) Tj ET
+BT /F1 10.5 Tf 60 739.00 Td (- perfis;) Tj ET
+BT /F1 10.5 Tf 60 724.00 Td (- permissões;) Tj ET
+BT /F1 10.5 Tf 60 709.00 Td (- SuperAdmin;) Tj ET
+BT /F1 10.5 Tf 60 694.00 Td (- MFA/TOTP no código;) Tj ET
+BT /F1 10.5 Tf 60 679.00 Td (- auditoria.) Tj ET
+BT /F2 15 Tf 48 642.00 Td (35. Logs e Auditoria) Tj ET
+BT /F1 10.5 Tf 48 612.00 Td (Funcionalidades:) Tj ET
+BT /F1 10.5 Tf 60 585.00 Td (- registro de ações;) Tj ET
+BT /F1 10.5 Tf 60 570.00 Td (- entidade;) Tj ET
+BT /F1 10.5 Tf 60 555.00 Td (- usuário;) Tj ET
+BT /F1 10.5 Tf 60 540.00 Td (- empresa;) Tj ET
+BT /F1 10.5 Tf 60 525.00 Td (- dados anteriores;) Tj ET
+BT /F1 10.5 Tf 60 510.00 Td (- dados novos;) Tj ET
+BT /F1 10.5 Tf 60 495.00 Td (- suporte a eventos comerciais e sensíveis.) Tj ET
+BT /F2 15 Tf 48 458.00 Td (36. Landing / Site de Vendas) Tj ET
+BT /F1 10.5 Tf 48 428.00 Td (Funcionalidades:) Tj ET
+BT /F1 10.5 Tf 60 401.00 Td (- planos dinâmicos;) Tj ET
+BT /F1 10.5 Tf 60 386.00 Td (- preços configurados;) Tj ET
+BT /F1 10.5 Tf 60 371.00 Td (- limites por plano;) Tj ET
+BT /F1 10.5 Tf 60 356.00 Td (- recursos incluídos;) Tj ET
+BT /F1 10.5 Tf 60 341.00 Td (- armazenamento;) Tj ET
+BT /F1 10.5 Tf 60 326.00 Td (- CNPJs incluídos;) Tj ET
+BT /F1 10.5 Tf 60 311.00 Td (- formas de pagamento públicas;) Tj ET
+BT /F1 10.5 Tf 60 296.00 Td (- CTAs para assinatura;) Tj ET
+BT /F1 10.5 Tf 60 281.00 Td (- fallback quando não houver planos.) Tj ET
+BT /F2 15 Tf 48 244.00 Td (37. Validações Brasileiras) Tj ET
+BT /F1 10.5 Tf 48 214.00 Td (Funcionalidades:) Tj ET
+BT /F1 10.5 Tf 60 187.00 Td (- CPF;) Tj ET
+BT /F1 10.5 Tf 60 172.00 Td (- CNPJ;) Tj ET
+BT /F1 10.5 Tf 60 157.00 Td (- telefone;) Tj ET
+BT /F1 10.5 Tf 60 142.00 Td (- e-mail;) Tj ET
+BT /F1 10.5 Tf 60 127.00 Td (- CEP;) Tj ET
+BT /F1 10.5 Tf 60 112.00 Td (- formatação;) Tj ET
+BT /F1 10.5 Tf 60 97.00 Td (- normalização;) Tj ET
+BT /F1 10.5 Tf 60 82.00 Td (- validação;) Tj ET
+BT /F1 10.5 Tf 60 67.00 Td (- lookup CNPJ;) Tj ET
+BT /F1 10.5 Tf 60 52.00 Td (- lookup CEP.) Tj ET
+endstream
+endobj
+22 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 21 0 R >>
+endobj
+23 0 obj
+<< /Length 890 >>
+stream
+BT /F2 15 Tf 48 796.00 Td (38. Status Final) Tj ET
+BT /F1 10.5 Tf 48 766.00 Td (Validado por comandos:) Tj ET
+BT /F1 10.5 Tf 60 739.00 Td (- format;) Tj ET
+BT /F1 10.5 Tf 60 724.00 Td (- lint sem erros;) Tj ET
+BT /F1 10.5 Tf 60 709.00 Td (- typecheck;) Tj ET
+BT /F1 10.5 Tf 60 694.00 Td (- build;) Tj ET
+BT /F1 10.5 Tf 60 679.00 Td (- testes.) Tj ET
+BT /F1 10.5 Tf 48 649.00 Td (Bloqueado por ambiente/credenciais:) Tj ET
+BT /F1 10.5 Tf 60 622.00 Td (- migrations em banco real;) Tj ET
+BT /F1 10.5 Tf 60 607.00 Td (- Supabase types via CLI;) Tj ET
+BT /F1 10.5 Tf 60 592.00 Td (- gateways reais;) Tj ET
+BT /F1 10.5 Tf 60 577.00 Td (- webhooks reais;) Tj ET
+BT /F1 10.5 Tf 60 562.00 Td (- scheduler;) Tj ET
+BT /F1 10.5 Tf 60 547.00 Td (- MFA runtime;) Tj ET
+BT /F1 10.5 Tf 60 532.00 Td (- Supabase Storage/buckets;) Tj ET
+BT /F1 10.5 Tf 60 517.00 Td (- browser/runtime com dados reais.) Tj ET
+endstream
+endobj
+24 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 23 0 R >>
+endobj
+xref
+0 25
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000184 00000 n 
+0000000281 00000 n 
+0000000383 00000 n 
+0000003047 00000 n 
+0000003183 00000 n 
+0000005382 00000 n 
+0000005518 00000 n 
+0000007786 00000 n 
+0000007923 00000 n 
+0000009899 00000 n 
+0000010037 00000 n 
+0000011929 00000 n 
+0000012067 00000 n 
+0000014232 00000 n 
+0000014370 00000 n 
+0000016572 00000 n 
+0000016710 00000 n 
+0000018975 00000 n 
+0000019113 00000 n 
+0000021315 00000 n 
+0000021453 00000 n 
+0000022395 00000 n 
+trailer
+<< /Size 25 /Root 1 0 R >>
+startxref
+22533
+%%EOF

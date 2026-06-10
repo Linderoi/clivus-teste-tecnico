@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <title>RELATORIO_REESTRUTURACAO_COMERCIAL_SAAS</title>
+  <style>
+    @page { margin: 28mm 20mm; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+      color: #172033;
+      line-height: 1.55;
+      font-size: 12px;
+    }
+    h1 { font-size: 26px; border-bottom: 2px solid #155eef; padding-bottom: 8px; margin-top: 0; }
+    h2 { font-size: 18px; margin-top: 28px; color: #155eef; }
+    h3 { font-size: 15px; margin-top: 20px; }
+    p { margin: 8px 0; }
+    ul { margin: 8px 0 12px 20px; padding: 0; }
+    li { margin: 4px 0; }
+    code { background: #eef2ff; padding: 1px 4px; border-radius: 4px; }
+    pre { background: #0f172a; color: #f8fafc; padding: 12px; border-radius: 8px; overflow-wrap: anywhere; white-space: pre-wrap; }
+    blockquote { border-left: 4px solid #155eef; padding: 8px 12px; color: #334155; background: #f8fafc; }
+  </style>
+</head>
+<body>
+<h1>Relatório de Reestruturação Comercial SaaS</h1>
+<h2>Status Correto</h2>
+<p>Este relatório foi revisado para remover contradições. O sistema recebeu estrutura comercial e técnica importante, mas nem tudo está concluído ou validado em produção.</p>
+<h2>Concluído no código</h2>
+<ul>
+<li>Validações brasileiras centralizadas em <code>src/lib/brasil.ts</code>.</li>
+<li>Inputs reutilizáveis de CPF, CNPJ, CEP e telefone.</li>
+<li>Empresas e Pessoas com normalização/validação de dados brasileiros.</li>
+<li>Busca de CNPJ e CEP preparada com feedback e fallback manual.</li>
+<li>Histórico financeiro real em Pessoas.</li>
+<li>Página formal de Fluxo de Caixa com dados reais.</li>
+<li>Loja, Assinatura e Add-ons registrando transação pendente, sem liberação falsa.</li>
+<li>Landing page consumindo planos, limites e funcionalidades do banco.</li>
+<li>Landing page filtrando planos ativos, públicos e <code>exibir_site != false</code>.</li>
+<li>Landing page exibindo ciclos somente quando há plano/preço compatível.</li>
+<li>Estrutura multigateway em migration.</li>
+<li>Tela de Gateways ampliada para métodos suportados, fallback e regras de roteamento.</li>
+<li>Função SQL <code>resolver_gateway_pagamento</code> preparada para roteamento.</li>
+<li>Edge Function <code>alertas-operacionais</code> criada para execução por cron externo.</li>
+<li>Fluxo Supabase MFA/TOTP auditado na tela Conta.</li>
+<li>Auditoria adicionada para ativação e remoção de MFA.</li>
+<li>Prettier configurado.</li>
+<li>Testes mínimos criados para validações brasileiras.</li>
+</ul>
+<h2>Parcialmente concluído</h2>
+<ul>
+<li>Checkout: registra transações pendentes com forma de pagamento e gateway resolvido, mas não cria cobrança real no provedor.</li>
+<li>Multigateway: estrutura, tela e resolução foram preparadas; processamento real por adapters/webhooks ainda depende de implementação e credenciais.</li>
+<li>Webhooks: tabelas e modelo normalizado foram preparados, mas handlers reais por provedor não foram implantados.</li>
+<li>Scheduler: Edge Function criada, mas não implantada nem agendada.</li>
+<li>Supabase types: atualização manual mínima feita; regeneração real via CLI não executada.</li>
+<li>MFA/2FA: tela Supabase TOTP existe e foi auditada, mas não foi validada em execução porque build/testes não rodaram.</li>
+</ul>
+<h2>Pendente por dependência externa</h2>
+<ul>
+<li>Credenciais reais de gateways.</li>
+<li>Webhook secrets dos provedores.</li>
+<li>Deploy de Edge Functions.</li>
+<li>Configuração real de cron/scheduler.</li>
+<li>Confirmação de que Supabase MFA está habilitado no projeto remoto.</li>
+<li>Aplicação das migrations no Supabase.</li>
+</ul>
+<h2>Não validado por limitação de ambiente</h2>
+<ul>
+<li>Instalação de dependências.</li>
+<li><code>npm run format</code>.</li>
+<li><code>npm run lint</code>.</li>
+<li><code>npm run typecheck</code>.</li>
+<li><code>npm run build</code>.</li>
+<li><code>npm test</code>.</li>
+<li>Regeneração real de Supabase types.</li>
+</ul>
+<p>Motivo: há Node disponível, mas não há <code>npm</code>, <code>pnpm</code>, <code>yarn</code>, <code>bun</code>, <code>corepack</code> nem Supabase CLI no ambiente.</p>
+<h2>Gateway e checkout</h2>
+<p>O checkout não é “real completo”. O estado correto é:</p>
+<ul>
+<li>[x] registra solicitação/transação pendente;</li>
+<li>[x] não libera recurso sem confirmação;</li>
+<li>[x] grava forma de pagamento;</li>
+<li>[x] resolve gateway por regra quando migrations estiverem aplicadas;</li>
+<li>[~] suporta fallback em estrutura;</li>
+<li>[ ] cria cobrança real no gateway;</li>
+<li>[ ] recebe webhook real;</li>
+<li>[ ] ativa plano/add-on/upsell/order bump após webhook confirmado.</li>
+</ul>
+<h2>Ordem de roteamento multigateway</h2>
+<p>A função <code>resolver_gateway_pagamento</code> segue esta ordem:</p>
+<p>1. tenant;</p>
+<p>2. plano;</p>
+<p>3. ciclo;</p>
+<p>4. produto;</p>
+<p>5. forma de pagamento;</p>
+<p>6. regra global;</p>
+<p>7. fallback.</p>
+<h2>Scheduler de alertas</h2>
+<p>Existe função SQL <code>gerar_alertas_operacionais</code> e Edge Function <code>alertas-operacionais</code>. O scheduler real ainda não está configurado.</p>
+<h2>MFA/2FA</h2>
+<p>O projeto usa Supabase Auth. A tela Conta contém fluxo TOTP real (<code>enroll</code>, <code>challenge</code>, <code>verify</code>, <code>unenroll</code>) e agora registra auditoria. Status: implementado no código, não validado em runtime.</p>
+<h2><code>any</code></h2>
+<p>Não há mais <code>any</code>, <code>as any</code>, <code>as unknown as</code>, <code>@ts-ignore</code> ou <code>@ts-expect-error</code> técnico em <code>src/lib</code>, <code>src/components</code> e <code>src/pages</code>. A única ocorrência textual de <code>any</code> é uma frase de tradução em inglês.</p>
+<h2>Armazenamento, Limites e Pacotes Extras</h2>
+<h3>Concluído no código/migration</h3>
+<ul>
+<li>Criada a migration <code>supabase/migrations/20260602133000_storage_commercial_limits.sql</code>.</li>
+<li><code>plano_limites</code> agora comporta limites de armazenamento por chaves comerciais:</li>
+</ul>
+<p>  - <code>storage_total_mb</code>;</p>
+<p>  - <code>storage_documents_mb</code>;</p>
+<p>  - <code>storage_attachments_mb</code>;</p>
+<p>  - <code>storage_reports_mb</code>;</p>
+<p>  - <code>storage_imports_mb</code>;</p>
+<p>  - <code>storage_exports_mb</code>;</p>
+<p>  - <code>storage_backups_mb</code>;</p>
+<p>  - <code>max_file_size_mb</code>;</p>
+<p>  - <code>max_files_count</code>;</p>
+<p>  - <code>monthly_upload_mb</code>.</p>
+<ul>
+<li>Criadas tabelas <code>storage_arquivos</code> e <code>storage_eventos</code>.</li>
+<li>Criadas RPCs de cálculo, validação, registro, exclusão lógica, liberação manual e recálculo de armazenamento.</li>
+<li>RPCs <code>SECURITY DEFINER</code> de armazenamento possuem checagem explícita de permissão/tenant.</li>
+<li><code>plano_addons</code>, <code>upsells</code> e <code>order_bumps</code> receberam campos para armazenamento.</li>
+<li>Telas <code>Planos</code>, <code>PlanoAddons</code>, <code>Assinatura</code>, <code>Loja</code>, <code>Landing</code> e <code>AddonsSection</code> foram ajustadas para exibir ou vender armazenamento extra.</li>
+<li>Checkout/multigateway aceita <code>produto_tipo = armazenamento</code> com <code>quantidade_mb</code>, <code>unidade</code> e <code>recurso</code>.</li>
+<li>Criado teste unitário de helpers em <code>src/lib/storage.test.ts</code>.</li>
+</ul>
+<h3>Parcial</h3>
+<ul>
+<li>A validação real de upload existe como RPC, mas depende da migration aplicada e de os fluxos de upload chamarem <code>registrar_uso_armazenamento</code>.</li>
+<li>“Meu Plano” lê o uso por <code>verificar_limite_armazenamento</code>, mas não foi validado em runtime.</li>
+<li>Landing exibe armazenamento de <code>plano_limites</code> sem preço/quantidade hardcoded.</li>
+</ul>
+<h3>Pendente/bloqueado</h3>
+<ul>
+<li>Migration não aplicada neste ambiente.</li>
+<li>Supabase Storage/buckets reais não configurados/validados.</li>
+<li>Liberação automática de pacote comprado depende de gateway/webhook real ou aprovação administrativa.</li>
+<li>Testes, typecheck e build não executados por ausência de package manager.</li>
+</ul>
+<h2>Checklist Final Honesto</h2>
+<ul>
+<li>[ ] Gateway real conectado.</li>
+<li>[~] Estrutura multigateway criada.</li>
+<li>[~] Gateways múltiplos configuráveis.</li>
+<li>[~] Gateway por PIX configurável.</li>
+<li>[~] Gateway por cartão configurável.</li>
+<li>[~] Gateway por boleto configurável.</li>
+<li>[~] Gateway por recorrência configurável.</li>
+<li>[~] Gateway por pagamento vitalício configurável.</li>
+<li>[~] Gateway por plano configurável.</li>
+<li>[~] Gateway por ciclo configurável.</li>
+<li>[~] Gateway por tenant configurável.</li>
+<li>[~] Gateway fallback configurável.</li>
+<li>[ ] Webhook de pagamento funcionando.</li>
+<li>[~] Webhooks normalizados por gateway.</li>
+<li>[x] Checkout sem simulação enganosa.</li>
+<li>[~] Checkout escolhendo gateway conforme forma de pagamento.</li>
+<li>[x] PIX não libera antes da confirmação.</li>
+<li>[x] Cartão não libera antes da aprovação.</li>
+<li>[x] Boleto não libera antes da compensação.</li>
+<li>[ ] Scheduler real configurado.</li>
+<li>[~] Alertas automáticos preparados, mas não agendados.</li>
+<li>[~] MFA/2FA implementado no código, não validado em runtime.</li>
+<li>[!] Supabase types atualizados manualmente; regeneração real bloqueada por ausência da CLI.</li>
+<li>[!] npm/pnpm/yarn/bun indisponível.</li>
+<li>[!] Dependências não instaladas.</li>
+<li>[!] <code>npm run format</code> não executado.</li>
+<li>[!] <code>npm run lint</code> não executado.</li>
+<li>[!] <code>npm run typecheck</code> não executado.</li>
+<li>[!] <code>npm run build</code> não executado.</li>
+<li>[x] <code>any</code> indevidos removidos dos arquivos de aplicação auditados.</li>
+<li>[~] Site de vendas dinâmico ajustado, não validado por build.</li>
+<li>[~] Planos mensal/trimestral/semestral/anual/vitalício refletidos por dados, não validado por build.</li>
+<li>[~] Checkout recebendo plano/ciclo/preço exibido, não validado por build.</li>
+<li>[~] Planos possuem limite de armazenamento configurável.</li>
+<li>[~] Módulos/funcionalidades possuem limite de armazenamento representável por recurso.</li>
+<li>[~] Armazenamento é tratado como recurso quantificável.</li>
+<li>[~] Backend valida limite de armazenamento por RPC antes de registrar arquivo, não validado em banco.</li>
+<li>[~] Frontend exibe uso atual de armazenamento em “Meu Plano”, não validado em runtime.</li>
+<li>[~] Cliente consegue solicitar contratação de armazenamento extra como transação pendente.</li>
+<li>[~] Armazenamento extra pode ser mensal/trimestral/semestral/anual/vitalício no cadastro.</li>
+<li>[~] Armazenamento extra pode ser vendido como add-on/upsell/order bump estruturalmente.</li>
+<li>[~] Site de vendas reflete armazenamento configurado em <code>plano_limites</code>.</li>
+<li>[~] Checkout recebe armazenamento extra com metadata tipada, não validado por build.</li>
+<li>[~] Sistema alerta visualmente proximidade de limite em “Meu Plano”.</li>
+<li>[~] Sistema bloqueia registro de arquivo por limite via RPC, pendente de migration aplicada.</li>
+<li>[~] Auditoria registra eventos de armazenamento via <code>storage_eventos</code>/<code>logs</code>, pendente de migration aplicada.</li>
+<li>[~] CPF/CNPJ/telefone/e-mail/CEP validados no frontend e preparados no backend via migration/schemas.</li>
+<li>[~] Busca CNPJ preparada; depende de disponibilidade BrasilAPI em runtime.</li>
+<li>[~] Busca CEP preparada; depende de disponibilidade ViaCEP em runtime.</li>
+<li>[~] SuperAdmin configura planos/módulos/funcionalidades/limites/anúncios/upsells e gateways parcialmente por telas existentes.</li>
+<li>[~] Tenant visualiza Meu Plano parcialmente.</li>
+<li>[~] Auditoria funciona para parte dos eventos comerciais e MFA; webhooks reais pendentes.</li>
+</ul>
+<h2>Atualização 2026-06-03 — Multi-CNPJ e CNPJ Extra</h2>
+<p>Implementado nesta rodada incremental:</p>
+<ul>
+<li>filtro global multiempresa/multi-CNPJ na sidebar com seleção múltipla;</li>
+<li>helper tipado <code>src/lib/multiEmpresa.ts</code>;</li>
+<li>testes <code>src/lib/multiEmpresa.test.ts</code>;</li>
+<li>recursos comerciais <code>empresas</code>, <code>cnpjs</code>, <code>empresa_extra</code> e <code>cnpj_extra</code>;</li>
+<li>rótulos comerciais centralizados em <code>src/lib/commercialResources.ts</code>;</li>
+<li>Dashboard consultando múltiplas empresas e exibindo consolidado por CNPJ;</li>
+<li>Fluxo de Caixa consultando múltiplas empresas e exportando o escopo usado;</li>
+<li>DRE consolidando múltiplas empresas pela RPC existente <code>calcular_dre</code>;</li>
+<li>BI consultando lançamentos e dimensões por múltiplas empresas;</li>
+<li>seleção explícita de empresa/CNPJ no modal de novo lançamento;</li>
+<li>cadastro de empresas com validação de limite via RPC <code>verificar_limite_cnpjs</code>;</li>
+<li>transação de CNPJ extra com metadata tipada e status pendente;</li>
+<li>migration <code>20260603100000_multi_cnpj_commercial_limits.sql</code>.</li>
+</ul>
+<p>Status honesto:</p>
+<ul>
+<li>[~] multi-CNPJ consolidado validado em código por lint/typecheck/build/test;</li>
+<li>[~] CNPJ extra configurável como limite/add-on/metadata de checkout;</li>
+<li>[ ] liberação automática de CNPJ extra por webhook real;</li>
+<li>[!] migration não aplicada por falta de Docker/Supabase token;</li>
+<li>[!] Supabase types não regenerados por falta de <code>SUPABASE_ACCESS_TOKEN</code>;</li>
+<li>[!] validação visual/browser não executada.</li>
+</ul>
+<h2>Status Final de Aceite</h2>
+<p>Data: 2026-06-03.</p>
+<p>Concluído e validado por comandos locais:</p>
+<ul>
+<li>[x] formatação;</li>
+<li>[x] lint sem erros;</li>
+<li>[x] typecheck;</li>
+<li>[x] build;</li>
+<li>[x] testes automatizados.</li>
+</ul>
+<p>Validado por código/build/test:</p>
+<ul>
+<li>[~] reestruturação comercial SaaS;</li>
+<li>[~] checkout pendente e honesto;</li>
+<li>[~] multigateway estrutural;</li>
+<li>[~] armazenamento comercial;</li>
+<li>[~] multi-CNPJ e filtro multiempresa;</li>
+<li>[~] CNPJ extra comercial;</li>
+<li>[~] site/landing consumindo dados configuráveis no código.</li>
+</ul>
+<p>Não validado em banco/browser:</p>
+<ul>
+<li>[ ] migrations comerciais/storage/multi-CNPJ;</li>
+<li>[ ] RPCs comerciais em Supabase real;</li>
+<li>[ ] RLS/backend real por CNPJ em banco aplicado;</li>
+<li>[ ] validação visual/browser com dados reais.</li>
+</ul>
+<p>Bloqueios externos:</p>
+<ul>
+<li>[!] Docker ausente;</li>
+<li>[!] <code>SUPABASE_ACCESS_TOKEN</code> ausente;</li>
+<li>[!] gateways/webhooks sem credenciais reais;</li>
+<li>[!] scheduler não implantado;</li>
+<li>[!] MFA/TOTP não validado em runtime;</li>
+<li>[!] Supabase Storage/buckets não configurados.</li>
+</ul>
+<p>Aceite final:</p>
+<ul>
+<li>A entrega está tecnicamente aprovada para código local.</li>
+<li>O aceite de produção depende de ambiente Supabase/gateways reais e validação runtime.</li>
+</ul>
+</body>
+</html>

@@ -1,0 +1,318 @@
+# CLIVUS — Documentação do Desenvolvedor
+
+## 1. Visão Técnica
+
+O CLIVUS é uma aplicação web SaaS construída com:
+
+- Vite;
+- React;
+- TypeScript;
+- Tailwind CSS;
+- shadcn/ui;
+- Supabase;
+- Vitest;
+- ESLint;
+- Prettier.
+
+O sistema usa `empresa_id` como unidade principal de isolamento operacional/financeiro e `usuarios_empresas` para vínculo entre usuários e empresas permitidas.
+
+## 2. Estrutura Principal
+
+Pastas relevantes:
+
+- `src/components`: componentes reutilizáveis e UI;
+- `src/contexts`: contextos globais de autenticação, empresa, idioma e tema;
+- `src/hooks`: hooks de acesso, limite e utilitários;
+- `src/integrations/supabase`: client e types Supabase;
+- `src/lib`: validações, pagamentos, armazenamento, multiempresa, formatação e auditoria;
+- `src/pages`: telas principais;
+- `supabase/migrations`: migrations SQL;
+- `supabase/functions`: Edge Functions;
+- `dist`: build de produção gerado;
+- `node_modules`: dependências instaladas no ambiente atual.
+
+## 3. Scripts
+
+Scripts do `package.json`:
+
+```bash
+npm run dev
+npm run build
+npm run lint
+npm run format
+npm run typecheck
+npm test
+npm run supabase:types
+```
+
+Observação: no ambiente usado para validação, `npm` não estava no PATH padrão. A validação foi executada com Node/NPM oficial local em `/private/tmp/node-official`.
+
+## 4. Instalação
+
+Pré-requisitos recomendados:
+
+- Node.js compatível;
+- npm;
+- acesso a um projeto Supabase;
+- variáveis `.env`;
+- Supabase CLI para regenerar types;
+- Docker para Supabase local, se desejado.
+
+Passos:
+
+```bash
+npm install
+npm run typecheck
+npm run build
+npm test
+```
+
+Variáveis atuais do frontend:
+
+- `VITE_SUPABASE_URL`;
+- `VITE_SUPABASE_PROJECT_ID`;
+- `VITE_SUPABASE_PUBLISHABLE_KEY`.
+
+Para regenerar types:
+
+```bash
+SUPABASE_ACCESS_TOKEN=... npm run supabase:types
+```
+
+## 5. Supabase e Migrations
+
+Migrations críticas:
+
+- `20260602120000_commercial_saas_restructure.sql`;
+- `20260602133000_storage_commercial_limits.sql`;
+- `20260603100000_multi_cnpj_commercial_limits.sql`.
+
+Essas migrations estruturam:
+
+- planos comerciais;
+- limites;
+- add-ons;
+- upsells;
+- order bumps;
+- gateways;
+- webhooks;
+- auditoria comercial;
+- armazenamento;
+- CNPJ extra;
+- multi-CNPJ.
+
+Status da validação:
+
+- não foram aplicadas no ambiente local porque Docker não existe;
+- não foram aplicadas remotamente porque não há token/credencial Supabase administrativa.
+
+## 6. Types Supabase
+
+Arquivo:
+
+- `src/integrations/supabase/types.ts`.
+
+Status:
+
+- contém ajustes manuais necessários para o código compilar;
+- não foi regenerado via CLI porque `SUPABASE_ACCESS_TOKEN` estava ausente;
+- tentativa de `supabase gen types` falhou com `Access token not provided`.
+
+## 7. Multiempresa e Multi-CNPJ
+
+Arquivos:
+
+- `src/contexts/EmpresaContext.tsx`;
+- `src/lib/multiEmpresa.ts`;
+- `src/lib/multiEmpresa.test.ts`;
+- `src/components/AppLayout.tsx`;
+- `src/pages/Index.tsx`;
+- `src/pages/FluxoCaixa.tsx`;
+- `src/pages/DRE.tsx`;
+- `src/pages/BI.tsx`;
+- `src/pages/Lancamentos.tsx`;
+- `src/pages/Empresas.tsx`.
+
+Conceitos:
+
+- `empresas`: lista de empresas permitidas ao usuário;
+- `empresaAtiva`: empresa usada para cadastros e contexto pontual;
+- `empresasSelecionadas`: lista usada para visão consolidada/multiempresa;
+- `resolveEmpresaScope`: calcula o escopo seguro com base nas empresas permitidas;
+- consultas principais usam `.in('empresa_id', ids)`.
+
+## 8. CNPJ Extra Comercial
+
+Arquivos:
+
+- `src/lib/commercialResources.ts`;
+- `src/lib/payments.ts`;
+- `src/pages/Planos.tsx`;
+- `src/pages/PlanoAddons.tsx`;
+- `src/components/AddonsSection.tsx`;
+- `src/pages/Landing.tsx`;
+- `src/pages/Empresas.tsx`;
+- `supabase/migrations/20260603100000_multi_cnpj_commercial_limits.sql`.
+
+Recursos:
+
+- `empresas`;
+- `cnpjs`;
+- `empresa_extra`;
+- `cnpj_extra`.
+
+RPC preparada:
+
+- `verificar_limite_cnpjs`.
+
+Checkout:
+
+- registra transação pendente;
+- metadata tipada com `produto_tipo = cnpj_extra`;
+- não libera antes de webhook real ou aprovação administrativa.
+
+## 9. Armazenamento Comercial
+
+Arquivos:
+
+- `src/lib/storage.ts`;
+- `src/lib/storage.test.ts`;
+- `src/pages/Assinatura.tsx`;
+- `src/pages/Planos.tsx`;
+- `src/pages/PlanoAddons.tsx`;
+- `src/pages/Landing.tsx`;
+- `supabase/migrations/20260602133000_storage_commercial_limits.sql`.
+
+RPCs preparadas:
+
+- `calcular_uso_armazenamento`;
+- `verificar_limite_armazenamento`;
+- `registrar_uso_armazenamento`;
+- `marcar_arquivo_excluido`;
+- `liberar_armazenamento_extra`;
+- `recalcular_armazenamento_empresa`.
+
+Status:
+
+- validado por código/build/test;
+- não validado em Supabase Storage real.
+
+## 10. Pagamentos e Multigateway
+
+Arquivo principal:
+
+- `src/lib/payments.ts`.
+
+Conceitos:
+
+- forma de pagamento;
+- ciclo de cobrança;
+- produto;
+- gateway resolvido;
+- fallback;
+- metadata tipada;
+- transação pendente.
+
+Status:
+
+- estrutura compilando;
+- gateway real não conectado;
+- webhooks reais não implementados/validados com credenciais;
+- checkout não simula aprovação.
+
+## 11. Validações Brasileiras
+
+Arquivo:
+
+- `src/lib/brasil.ts`.
+
+Testes:
+
+- `src/lib/brasil.test.ts`.
+
+Inclui:
+
+- CPF;
+- CNPJ;
+- telefone;
+- e-mail;
+- CEP;
+- lookup CNPJ com mock em teste;
+- lookup CEP com mock em teste.
+
+## 12. Auditoria
+
+Arquivo:
+
+- `src/lib/audit.ts`.
+
+Eventos auditados no código incluem:
+
+- criação/edição/exclusão de empresas;
+- tentativa bloqueada por limite de CNPJ;
+- lançamentos;
+- ações comerciais conforme estrutura existente.
+
+Eventos dependentes de banco/gateway/webhook precisam de migrations aplicadas.
+
+## 13. Testes
+
+Arquivos:
+
+- `src/test/example.test.ts`;
+- `src/lib/i18n.test.ts`;
+- `src/lib/storage.test.ts`;
+- `src/lib/brasil.test.ts`;
+- `src/lib/multiEmpresa.test.ts`.
+
+Resultado final:
+
+- 5 arquivos;
+- 15 testes;
+- todos passaram.
+
+## 14. Validação Final
+
+Comandos finais executados:
+
+```bash
+npm run format
+npm run lint
+npm run typecheck
+npm run build
+npm test
+```
+
+Resultado:
+
+- format passou;
+- lint passou sem erros, com 11 warnings documentados;
+- typecheck passou;
+- build passou;
+- testes passaram.
+
+Warnings remanescentes:
+
+- `react-refresh/only-export-components` em componentes/contextos compartilhados;
+- chunk principal acima de 500 kB;
+- Browserslist/caniuse-lite desatualizado.
+
+Vulnerabilidades remanescentes:
+
+- 3 vulnerabilidades npm dependentes de `npm audit fix --force`, com upgrades breaking de Vite/Vitest.
+
+## 15. Pendências Externas
+
+Para produção, ainda é necessário:
+
+- aplicar migrations;
+- regenerar Supabase types via CLI;
+- configurar gateways reais;
+- configurar webhooks;
+- configurar scheduler;
+- validar MFA/TOTP em runtime;
+- configurar Supabase Storage/buckets;
+- validar browser/runtime com banco real.
+
+Essas pendências são de ambiente/credencial/runtime, não de erro local nos comandos obrigatórios.
+

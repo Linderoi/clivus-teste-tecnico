@@ -1,0 +1,468 @@
+# CLIVUS — Sumário Detalhado de Módulos e Funcionalidades
+
+## 1. Dashboard
+
+Funcionalidades:
+
+- visão consolidada de receitas e despesas;
+- cards de indicadores financeiros;
+- contas a pagar e receber por dia, semana e mês;
+- gráficos de fluxo de caixa;
+- evolução de saldo;
+- ranking de categorias;
+- comparação PF/PJ;
+- visão por empresa/CNPJ;
+- respeito ao filtro global multiempresa.
+
+## 2. Multi-CNPJ e Empresas
+
+Funcionalidades:
+
+- cadastro de empresas PJ;
+- cadastro de entidades PF;
+- validação de CNPJ e CPF;
+- busca de dados por CNPJ quando API estiver disponível;
+- bloqueio de documento duplicado no ambiente;
+- vínculo usuário-empresa;
+- filtro global multiempresa;
+- seleção de todas, uma ou múltiplas empresas;
+- CNPJ extra como recurso comercial;
+- limite de CNPJs por plano;
+- RPC preparada para validar limite de CNPJs.
+
+## 3. Lançamentos
+
+Funcionalidades:
+
+- receitas;
+- despesas;
+- transferências;
+- classificação PF/PJ;
+- escolha de empresa/CNPJ no lançamento;
+- vínculo com conta financeira;
+- vínculo com conta contábil;
+- vínculo com cliente/fornecedor;
+- centro de custo;
+- projeto;
+- parcelamento;
+- status pendente, pago, atrasado e cancelado;
+- auditoria de criação/alteração.
+
+## 4. Contas a Pagar
+
+Funcionalidades:
+
+- listagem de despesas;
+- filtros;
+- controle de status;
+- parcelas;
+- marcação de pagamento;
+- vínculo por `empresa_id`.
+
+## 5. Contas a Receber
+
+Funcionalidades:
+
+- listagem de receitas;
+- filtros;
+- controle de status;
+- parcelas;
+- marcação de recebimento;
+- vínculo por `empresa_id`.
+
+## 6. Fluxo de Caixa
+
+Funcionalidades:
+
+- entradas previstas;
+- saídas previstas;
+- entradas realizadas;
+- saídas realizadas;
+- saldo previsto;
+- saldo realizado;
+- contas vencidas;
+- agrupamento por dia;
+- agrupamento por semana;
+- agrupamento por mês;
+- gráfico combinado;
+- tabela analítica;
+- exportação CSV;
+- filtro multiempresa.
+
+## 7. DRE
+
+Funcionalidades:
+
+- DRE por competência;
+- DRE por caixa;
+- período inicial/final;
+- receitas;
+- custos;
+- despesas;
+- investimentos;
+- lucro bruto;
+- lucro líquido;
+- margem;
+- consolidação de múltiplas empresas selecionadas.
+
+## 8. BI Personalizável
+
+Funcionalidades:
+
+- painéis salvos;
+- dimensões por mês, tipo, conta, centro de custo, projeto e pessoa;
+- métricas por valor total ou quantidade;
+- gráfico de barras;
+- gráfico de linhas;
+- gráfico de pizza;
+- filtro por tipo de lançamento;
+- filtro por período;
+- escopo multiempresa.
+
+## 9. Contas Financeiras
+
+Funcionalidades:
+
+- cadastro de contas bancárias/financeiras;
+- vínculo com empresa/CNPJ;
+- status ativo;
+- uso em lançamentos;
+- base para conciliação.
+
+## 10. Plano de Contas
+
+Funcionalidades:
+
+- contas contábeis;
+- tipos de conta;
+- categorias para receitas/despesas;
+- vínculo com empresa;
+- uso em DRE e BI.
+
+## 11. Conciliação
+
+Funcionalidades:
+
+- importação de extrato;
+- conciliação por conta financeira;
+- tentativa de match;
+- vínculo por empresa;
+- preparação para CSV/OFX.
+
+## 12. Recorrências
+
+Funcionalidades:
+
+- lançamentos recorrentes;
+- geração de recorrências;
+- vínculo com conta, categoria, pessoa, centro de custo e projeto;
+- preservação de `empresa_id`.
+
+## 13. Pessoas
+
+Funcionalidades:
+
+- clientes;
+- fornecedores;
+- documento;
+- telefone;
+- e-mail;
+- CEP/endereço;
+- aniversários;
+- histórico financeiro conforme vínculos.
+
+## 14. Leads e CRM
+
+Funcionalidades:
+
+- leads;
+- etapas/funis;
+- movimentação de leads;
+- vínculo com pessoa;
+- vínculo por empresa.
+
+## 15. Projetos
+
+Funcionalidades:
+
+- cadastro de projetos;
+- status ativo;
+- uso em lançamentos, tarefas, BI e relatórios.
+
+## 16. Tarefas
+
+Funcionalidades:
+
+- tarefas por empresa;
+- associação a projetos;
+- ordenação;
+- gestão operacional.
+
+## 17. Produtos
+
+Funcionalidades:
+
+- cadastro de produtos;
+- preço/custos conforme tela;
+- vínculo com empresa;
+- suporte a precificação.
+
+## 18. Funcionários
+
+Funcionalidades:
+
+- cadastro de funcionários;
+- dados trabalhistas;
+- cálculo de custo;
+- vínculo com empresa.
+
+## 19. Precificação
+
+Funcionalidades:
+
+- simulações;
+- custos;
+- margens;
+- cálculo de preço;
+- vínculo com empresa.
+
+## 20. Planejamento
+
+Funcionalidades:
+
+- metas;
+- planejamento financeiro;
+- ano/mês;
+- vínculo com contas contábeis;
+- vínculo por empresa.
+
+## 21. Agenda
+
+Funcionalidades:
+
+- eventos;
+- vencimentos;
+- contas associadas;
+- integração Google Calendar preparada por Edge Functions.
+
+## 22. Aniversariantes
+
+Funcionalidades:
+
+- aniversariantes do dia/mês;
+- clientes/fornecedores/pessoas;
+- estrutura de lembretes/alertas preparada.
+
+## 23. Alertas
+
+Funcionalidades:
+
+- alertas inteligentes;
+- severidade;
+- status lido/não lido;
+- análise manual;
+- funções operacionais preparadas;
+- scheduler pendente de deploy/cron.
+
+## 24. Regras Automáticas
+
+Funcionalidades:
+
+- regras de lançamento;
+- condições;
+- prioridade;
+- classificação por conta, centro de custo e projeto;
+- aplicação por função SQL.
+
+## 25. Planos Comerciais
+
+Funcionalidades:
+
+- plano gratuito;
+- plano mensal;
+- plano trimestral;
+- plano semestral;
+- plano anual;
+- plano vitalício;
+- preço BRL/USD;
+- trial;
+- destaque;
+- ordem;
+- ativo/inativo;
+- limites por recurso;
+- módulos incluídos;
+- funcionalidades incluídas.
+
+## 26. Add-ons
+
+Funcionalidades:
+
+- add-ons quantificados;
+- usuários extras;
+- lançamentos extras;
+- armazenamento extra;
+- CNPJ extra;
+- preço mensal;
+- preço trimestral;
+- preço semestral;
+- preço anual;
+- preço vitalício;
+- exibição em loja, checkout, upsell e order bump;
+- transação pendente no checkout.
+
+## 27. Upsells
+
+Funcionalidades:
+
+- ofertas comerciais;
+- venda pós-compra ou dentro do sistema;
+- integração estrutural com checkout;
+- recurso premium configurável.
+
+## 28. Order Bumps
+
+Funcionalidades:
+
+- ofertas no checkout;
+- integração com add-ons;
+- preço/ciclo;
+- ordem;
+- status ativo.
+
+## 29. Loja
+
+Funcionalidades:
+
+- catálogo de extras;
+- carrinho/solicitação;
+- registro de transação pendente;
+- sem liberação falsa antes de confirmação.
+
+## 30. Assinatura / Meu Plano
+
+Funcionalidades:
+
+- plano atual;
+- add-ons ativos;
+- uso de armazenamento;
+- limites;
+- contratação de extras;
+- status pendente;
+- estrutura para histórico comercial.
+
+## 31. Armazenamento Comercial
+
+Funcionalidades:
+
+- limite total em MB;
+- documentos;
+- anexos;
+- relatórios;
+- importações;
+- exportações;
+- backups;
+- tamanho máximo por arquivo;
+- quantidade máxima de arquivos;
+- upload mensal;
+- pacotes extras;
+- RPCs de cálculo, validação e registro.
+
+## 32. Gateways e Multigateway
+
+Funcionalidades:
+
+- gateways configuráveis;
+- provedores;
+- ambiente sandbox/live;
+- métodos suportados;
+- roteamento por forma de pagamento;
+- roteamento por plano/ciclo/produto/tenant;
+- fallback;
+- eventos/webhooks estruturais;
+- checkout pendente.
+
+## 33. Anúncios
+
+Funcionalidades:
+
+- anúncios próprios;
+- slots;
+- segmentação;
+- clique/impressão;
+- plano com ou sem anúncios;
+- estrutura comercial para monetização.
+
+## 34. Segurança, Usuários e Perfis
+
+Funcionalidades:
+
+- usuários;
+- vínculos com empresas;
+- perfis;
+- permissões;
+- SuperAdmin;
+- MFA/TOTP no código;
+- auditoria.
+
+## 35. Logs e Auditoria
+
+Funcionalidades:
+
+- registro de ações;
+- entidade;
+- usuário;
+- empresa;
+- dados anteriores;
+- dados novos;
+- suporte a eventos comerciais e sensíveis.
+
+## 36. Landing / Site de Vendas
+
+Funcionalidades:
+
+- planos dinâmicos;
+- preços configurados;
+- limites por plano;
+- recursos incluídos;
+- armazenamento;
+- CNPJs incluídos;
+- formas de pagamento públicas;
+- CTAs para assinatura;
+- fallback quando não houver planos.
+
+## 37. Validações Brasileiras
+
+Funcionalidades:
+
+- CPF;
+- CNPJ;
+- telefone;
+- e-mail;
+- CEP;
+- formatação;
+- normalização;
+- validação;
+- lookup CNPJ;
+- lookup CEP.
+
+## 38. Status Final
+
+Validado por comandos:
+
+- format;
+- lint sem erros;
+- typecheck;
+- build;
+- testes.
+
+Bloqueado por ambiente/credenciais:
+
+- migrations em banco real;
+- Supabase types via CLI;
+- gateways reais;
+- webhooks reais;
+- scheduler;
+- MFA runtime;
+- Supabase Storage/buckets;
+- browser/runtime com dados reais.
+

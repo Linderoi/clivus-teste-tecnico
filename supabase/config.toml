@@ -1,0 +1,28 @@
+# CLIVUS — configuração local mínima do Supabase CLI
+# Substitua project_id pelo ID do projeto remoto ao vincular: supabase link
+
+project_id = "clivus-local-placeholder"
+
+[api]
+enabled = true
+port = 54321
+schemas = ["public", "storage", "graphql_public"]
+extra_search_path = ["public", "extensions"]
+max_rows = 1000
+
+[db]
+port = 54322
+shadow_port = 54320
+major_version = 15
+
+[studio]
+enabled = true
+port = 54323
+
+[auth]
+enabled = true
+site_url = "http://127.0.0.1:5173"
+additional_redirect_urls = ["http://127.0.0.1:5173"]
+
+[functions.alertas-operacionais]
+verify_jwt = false

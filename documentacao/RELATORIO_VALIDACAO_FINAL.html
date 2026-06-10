@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <title>RELATORIO_CORRECOES_TECNICAS</title>
+  <style>
+    @page { margin: 28mm 20mm; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+      color: #172033;
+      line-height: 1.55;
+      font-size: 12px;
+    }
+    h1 { font-size: 26px; border-bottom: 2px solid #155eef; padding-bottom: 8px; margin-top: 0; }
+    h2 { font-size: 18px; margin-top: 28px; color: #155eef; }
+    h3 { font-size: 15px; margin-top: 20px; }
+    p { margin: 8px 0; }
+    ul { margin: 8px 0 12px 20px; padding: 0; }
+    li { margin: 4px 0; }
+    code { background: #eef2ff; padding: 1px 4px; border-radius: 4px; }
+    pre { background: #0f172a; color: #f8fafc; padding: 12px; border-radius: 8px; overflow-wrap: anywhere; white-space: pre-wrap; }
+    blockquote { border-left: 4px solid #155eef; padding: 8px 12px; color: #334155; background: #f8fafc; }
+  </style>
+</head>
+<body>
+<h1>Relatório de Correções Técnicas</h1>
+<h2>Correções desta rodada</h2>
+<ul>
+<li>Contradições dos relatórios foram removidas.</li>
+<li><code>any</code>, <code>as any</code> e <code>as unknown as</code> foram removidos dos arquivos listados anteriormente.</li>
+<li>Gateways ganharam estrutura multigateway com métodos, fallback, prioridade e roteamento.</li>
+<li>Transações passaram a registrar forma de pagamento, gateway resolvido, fallback e metadata tipada.</li>
+<li>Loja, Assinatura e Add-ons chamam <code>resolver_gateway_pagamento</code>.</li>
+<li>Textos que prometiam ativação imediata foram corrigidos.</li>
+<li>Landing passou a consumir formas de pagamento públicas via função SQL.</li>
+<li>Edge Function <code>alertas-operacionais</code> criada para futuro agendamento.</li>
+<li>Testes mínimos de validação brasileira criados em <code>src/lib/brasil.test.ts</code>.</li>
+<li>Auditoria de MFA adicionada na tela Conta.</li>
+<li>Script futuro <code>supabase:types</code> adicionado ao <code>package.json</code>.</li>
+<li>Camada comercial de armazenamento criada como limite, add-on, upsell/order bump estrutural e recurso auditável.</li>
+<li>Testes mínimos de helpers de armazenamento criados em <code>src/lib/storage.test.ts</code>.</li>
+</ul>
+<h2>Ambiente real verificado</h2>
+<ul>
+<li><code>pwd</code>: <code>/Users/marcosleandro/Documents/Codex/2026-06-02/files-mentioned-by-the-user-clivus/clivus-source</code></li>
+<li><code>ls</code>: projeto contém <code>package.json</code>, <code>package-lock.json</code>, <code>bun.lockb</code>, <code>tsconfig.json</code>, <code>vite.config.ts</code>, <code>eslint.config.js</code>, <code>.prettierrc</code>, <code>supabase/config.toml</code> e <code>src/integrations/supabase/types.ts</code>.</li>
+<li><code>node -v</code>: <code>v24.14.0</code></li>
+<li><code>npm -v</code>: comando não encontrado.</li>
+<li><code>pnpm -v</code>: comando não encontrado.</li>
+<li><code>yarn -v</code>: comando não encontrado.</li>
+<li><code>bun -v</code>: comando não encontrado.</li>
+<li><code>corepack --version</code>: comando não encontrado.</li>
+<li><code>supabase --version</code>: comando não encontrado.</li>
+</ul>
+<h2>Lockfiles</h2>
+<ul>
+<li>Existe <code>package-lock.json</code>.</li>
+<li>Existe <code>bun.lockb</code>.</li>
+<li>Não existe <code>pnpm-lock.yaml</code>.</li>
+<li>Não existe <code>yarn.lock</code>.</li>
+</ul>
+<h2>Arquivos alterados/criados</h2>
+<ul>
+<li><code>.prettierrc</code></li>
+<li><code>package.json</code></li>
+<li><code>src/lib/brasil.ts</code></li>
+<li><code>src/lib/brasil.test.ts</code></li>
+<li><code>src/lib/payments.ts</code></li>
+<li><code>src/lib/storage.ts</code></li>
+<li><code>src/lib/storage.test.ts</code></li>
+<li><code>src/lib/i18n.ts</code></li>
+<li><code>src/components/forms/BrazilianInputs.tsx</code></li>
+<li><code>src/components/feedback/LoadingButton.tsx</code></li>
+<li><code>src/components/feedback/EmptyState.tsx</code></li>
+<li><code>src/components/AddonsSection.tsx</code></li>
+<li><code>src/pages/Agenda.tsx</code></li>
+<li><code>src/pages/Assinatura.tsx</code></li>
+<li><code>src/pages/BI.tsx</code></li>
+<li><code>src/pages/Conciliacao.tsx</code></li>
+<li><code>src/pages/Conta.tsx</code></li>
+<li><code>src/pages/Empresas.tsx</code></li>
+<li><code>src/pages/FluxoCaixa.tsx</code></li>
+<li><code>src/pages/Gateways.tsx</code></li>
+<li><code>src/pages/Investimentos.tsx</code></li>
+<li><code>src/pages/Landing.tsx</code></li>
+<li><code>src/pages/Loja.tsx</code></li>
+<li><code>src/pages/PlanoAddons.tsx</code></li>
+<li><code>src/pages/Planos.tsx</code></li>
+<li><code>src/pages/Pessoas.tsx</code></li>
+<li><code>src/pages/Planejamento.tsx</code></li>
+<li><code>src/pages/Regras.tsx</code></li>
+<li><code>src/pages/Usuarios.tsx</code></li>
+<li><code>src/App.tsx</code></li>
+<li><code>src/components/AppLayout.tsx</code></li>
+<li><code>src/integrations/supabase/types.ts</code></li>
+<li><code>supabase/functions/alertas-operacionais/index.ts</code></li>
+<li><code>supabase/migrations/20260602120000_commercial_saas_restructure.sql</code></li>
+<li><code>supabase/migrations/20260602133000_storage_commercial_limits.sql</code></li>
+</ul>
+<h2>Tipagem</h2>
+<p>Removidos usos técnicos de:</p>
+<ul>
+<li><code>any</code>;</li>
+<li><code>as any</code>;</li>
+<li><code>as unknown as</code>;</li>
+<li><code>@ts-ignore</code>;</li>
+<li><code>@ts-expect-error</code>.</li>
+</ul>
+<p>Resultado do comando <code>rg &quot;\\bany\\b|as any|as unknown as|@ts-ignore|@ts-expect-error&quot; src/lib src/components src/pages -n</code>:</p>
+<ul>
+<li>única ocorrência restante: texto de tradução <code>&quot;You don't have any extras yet.&quot;</code>.</li>
+</ul>
+<h2>Supabase types</h2>
+<p>Status correto:</p>
+<ul>
+<li>[~] atualização manual mínima feita para novas tabelas/enums/funções usadas no frontend.</li>
+<li>[ ] regeneração real via Supabase CLI não executada.</li>
+</ul>
+<p>Motivo: <code>supabase</code> CLI não está instalada.</p>
+<p>Comando futuro criado:</p>
+<pre><code>npm run supabase:types</code></pre>
+<h2>Migrations</h2>
+<p>Validação estática feita por inspeção e <code>rg</code>.</p>
+<p>Pontos verificados:</p>
+<ul>
+<li>novas tabelas usam <code>empresa_id</code> quando têm escopo de tenant;</li>
+<li>RLS adicionada nas tabelas novas;</li>
+<li>índices adicionados para roteamento, eventos e tentativas;</li>
+<li>comparações com gateway <code>manual</code> usam <code>provider::text</code> para reduzir risco de enum recém-adicionado na mesma migration;</li>
+<li>triggers novos usam <code>DROP TRIGGER IF EXISTS</code> antes de criar;</li>
+<li>não foi aplicada em banco local/remoto por ausência de Supabase CLI.</li>
+</ul>
+<h2>Armazenamento</h2>
+<p>Criado nesta rodada:</p>
+<ul>
+<li><code>storage_arquivos</code> para metadados de arquivos por tenant;</li>
+<li><code>storage_eventos</code> para auditoria técnica de upload, bloqueio e exclusão;</li>
+<li>campos de armazenamento em <code>plano_addons</code>, <code>upsells</code> e <code>order_bumps</code>;</li>
+<li>RPCs <code>calcular_uso_armazenamento</code>, <code>verificar_limite_armazenamento</code>, <code>registrar_uso_armazenamento</code>, <code>marcar_arquivo_excluido</code>, <code>liberar_armazenamento_extra</code> e <code>recalcular_armazenamento_empresa</code>;</li>
+<li>helpers <code>formatStorageMB</code>, <code>storageResourceLabel</code>, <code>storageQuantityLabel</code>, <code>isStorageResource</code> e <code>isStorageAddonResource</code>;</li>
+<li>UI em <code>Planos</code>, <code>PlanoAddons</code>, <code>AddonsSection</code>, <code>Assinatura</code>, <code>Loja</code> e <code>Landing</code>;</li>
+<li>metadata de checkout com <code>produto_tipo = armazenamento</code>, <code>quantidade_mb</code>, <code>unidade</code> e <code>recurso</code>.</li>
+<li>checagem explícita de permissão/tenant nas RPCs <code>SECURITY DEFINER</code> de armazenamento.</li>
+</ul>
+<p>Status honesto:</p>
+<ul>
+<li>[~] estrutura criada;</li>
+<li>[~] bloqueio backend preparado por RPC;</li>
+<li>[~] frontend mostra/compra armazenamento;</li>
+<li>[!] migration não aplicada;</li>
+<li>[!] Supabase Storage/buckets reais não configurados;</li>
+<li>[!] liberação automática depende de gateway/webhook real;</li>
+<li>[!] testes não executados por ausência de package manager.</li>
+</ul>
+<h2>Validações não executadas</h2>
+<ul>
+<li><code>npm install</code> não executável porque <code>npm</code> não existe.</li>
+<li><code>npm ci</code> não executável.</li>
+<li><code>bun install</code> não executável.</li>
+<li><code>npm run format</code> não executável.</li>
+<li><code>npm run lint</code> não executável.</li>
+<li><code>npm run typecheck</code> não executável.</li>
+<li><code>npm run build</code> não executável.</li>
+<li><code>npm test</code> não executável.</li>
+</ul>
+<h2>Git</h2>
+<p><code>git status</code> não pôde ser usado porque o ambiente força um worktree interno do Codex:</p>
+<p><code>fatal: not a git repository: /nix/store/.../worktrees/dev-server</code></p>
+<h2>Pendências reais</h2>
+<ul>
+<li>Instalar gerenciador de pacotes no ambiente.</li>
+<li>Instalar dependências.</li>
+<li>Rodar format/lint/typecheck/build/test.</li>
+<li>Aplicar migrations.</li>
+<li>Configurar Supabase Storage/buckets e conectar uploads reais à RPC <code>registrar_uso_armazenamento</code>.</li>
+<li>Regenerar Supabase types via CLI.</li>
+<li>Implementar adapters reais por gateway.</li>
+<li>Implementar handlers/webhooks reais por provedor.</li>
+<li>Deploy e agendamento da Edge Function de alertas.</li>
+<li>Validar runtime do MFA/TOTP no Supabase remoto.</li>
+</ul>
+<h2>Atualização 2026-06-03 — Correções Multi-CNPJ</h2>
+<p>Arquivos técnicos criados ou ajustados:</p>
+<ul>
+<li><code>src/lib/multiEmpresa.ts</code>;</li>
+<li><code>src/lib/multiEmpresa.test.ts</code>;</li>
+<li><code>src/lib/commercialResources.ts</code>;</li>
+<li><code>src/components/AppLayout.tsx</code>;</li>
+<li><code>src/pages/Index.tsx</code>;</li>
+<li><code>src/pages/FluxoCaixa.tsx</code>;</li>
+<li><code>src/pages/DRE.tsx</code>;</li>
+<li><code>src/pages/BI.tsx</code>;</li>
+<li><code>src/pages/Lancamentos.tsx</code>;</li>
+<li><code>src/pages/Empresas.tsx</code>;</li>
+<li><code>src/pages/Planos.tsx</code>;</li>
+<li><code>src/pages/PlanoAddons.tsx</code>;</li>
+<li><code>src/components/AddonsSection.tsx</code>;</li>
+<li><code>src/pages/Landing.tsx</code>;</li>
+<li><code>src/lib/payments.ts</code>;</li>
+<li><code>src/integrations/supabase/types.ts</code>;</li>
+<li><code>supabase/migrations/20260603100000_multi_cnpj_commercial_limits.sql</code>.</li>
+</ul>
+<p>Correções aplicadas:</p>
+<ul>
+<li>filtro global multiempresa com seleção múltipla;</li>
+<li>consultas financeiras principais usando <code>.in('empresa_id', ids)</code> para escopo selecionado;</li>
+<li>metadata de checkout passa a aceitar <code>cnpj_extra</code> e <code>empresa_extra</code>;</li>
+<li>cadastro de empresa valida limite antes de inserir;</li>
+<li>duplicidade de CPF/CNPJ no ambiente do usuário é bloqueada no frontend;</li>
+<li>vínculo <code>usuarios_empresas</code> é criado após nova empresa;</li>
+<li>warnings <code>react-hooks/exhaustive-deps</code> das páginas alteradas foram corrigidos;</li>
+<li>vulnerabilidades npm reduziram de 17 para 3 com <code>npm audit fix</code> sem <code>--force</code>;</li>
+<li>peer dependency <code>date-fns</code>/<code>react-day-picker</code> foi saneada alinhando <code>date-fns</code> para <code>^3.6.0</code>.</li>
+</ul>
+<p>Pendências reais:</p>
+<ul>
+<li>11 warnings <code>react-refresh/only-export-components</code> permanecem por exports mistos em componentes/contextos compartilhados;</li>
+<li>3 vulnerabilidades npm permanecem porque exigem <code>npm audit fix --force</code> com upgrades breaking de Vite/Vitest;</li>
+<li>Browserslist não pôde ser atualizado porque a ferramenta tentou usar <code>bun</code>, ausente no ambiente;</li>
+<li>migration e RPC de CNPJ extra não foram aplicadas em banco real;</li>
+<li>Supabase types não foram regenerados via CLI.</li>
+</ul>
+<h2>Status Final de Aceite</h2>
+<p>Data: 2026-06-03.</p>
+<p>Comandos finais:</p>
+<ul>
+<li>[x] <code>npm run format</code> passou;</li>
+<li>[x] <code>npm run lint</code> passou sem erros;</li>
+<li>[x] <code>npm run typecheck</code> passou;</li>
+<li>[x] <code>npm run build</code> passou;</li>
+<li>[x] <code>npm test</code> passou.</li>
+</ul>
+<p>Correções técnicas aceitas:</p>
+<ul>
+<li>[x] erros de lint anteriores corrigidos;</li>
+<li>[x] erros de typecheck anteriores corrigidos;</li>
+<li>[x] testes de dados brasileiros, armazenamento e multiempresa passando;</li>
+<li>[x] <code>date-fns</code> alinhado para versão compatível com <code>react-day-picker</code>;</li>
+<li>[~] vulnerabilidades npm reduzidas de 17 para 3.</li>
+</ul>
+<p>Permanecem documentados:</p>
+<ul>
+<li>[~] 11 warnings <code>react-refresh/only-export-components</code>;</li>
+<li>[~] 3 vulnerabilidades dependentes de upgrade breaking de Vite/Vitest;</li>
+<li>[~] chunk grande no build;</li>
+<li>[~] Browserslist desatualizado;</li>
+<li>[!] migrations não aplicadas por falta de ambiente/credencial;</li>
+<li>[!] Supabase types não regenerados por falta de token;</li>
+<li>[!] runtime/browser não validado com banco real.</li>
+</ul>
+<p>Conclusão:</p>
+<ul>
+<li>Nenhum erro técnico local bloqueante permanece nos comandos obrigatórios.</li>
+<li>Pendências restantes são de ambiente, credencial, runtime ou upgrades breaking deliberadamente não forçados.</li>
+</ul>
+</body>
+</html>

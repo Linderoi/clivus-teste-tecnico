@@ -1,0 +1,309 @@
+# README Comercial SaaS
+
+## Regra Comercial
+
+Fluxo desejado:
+
+**SuperAdmin configura → site reflete → checkout registra → gateway correto processa → pagamento confirmado libera → sistema bloqueia, audita e documenta.**
+
+Status atual:
+
+- configuração e registro estão preparados;
+- processamento real de gateway e webhooks ainda dependem de credenciais/adapters/deploy.
+
+## Planos
+
+Planos ficam em `planos`.
+
+Ciclos suportados estruturalmente:
+
+- mensal;
+- trimestral;
+- semestral;
+- anual;
+- vitalício;
+- gratuito/trial, conforme configuração.
+
+Campos comerciais importantes:
+
+- `publico`;
+- `exibir_site`;
+- `exibir_checkout`;
+- `preco`;
+- `preco_trimestral`;
+- `preco_semestral`;
+- `preco_anual`;
+- `preco_promocional`;
+- `remove_anuncios`;
+- `permite_addons`;
+- `permite_upsells`;
+- `permite_order_bumps`;
+- `regras_comerciais`.
+
+## Limites
+
+Limites ficam em `plano_limites`.
+
+Configure recurso, quantidade, excedente, preço do excedente, aprovação manual, liberação automática, mensagem e CTA.
+
+Função de apoio:
+
+- `verificar_acesso_recurso`.
+
+## Add-ons, Upsells e Order Bumps
+
+- Add-ons: `plano_addons`.
+- Upsells: `upsells`.
+- Order bumps: `order_bumps`.
+
+Compras internas geram `transacoes_pagamento` com status `pendente`.
+
+Recursos não são liberados antes de:
+
+- webhook confirmado;
+- aprovação administrativa auditada.
+
+## Multigateway
+
+Gateways ficam em `gateways_pagamento`.
+
+Cada gateway pode definir:
+
+- provedor;
+- ambiente;
+- moedas;
+- métodos suportados;
+- prioridade;
+- fallback;
+- webhook;
+- flags de recorrência, PIX, cartão, boleto e pagamento único.
+
+Regras de roteamento ficam em `gateway_routing_rules`.
+
+Ordem de decisão:
+
+1. tenant;
+2. plano;
+3. ciclo;
+4. produto;
+5. forma de pagamento;
+6. regra global;
+7. fallback.
+
+Função de resolução:
+
+- `resolver_gateway_pagamento`.
+
+Formas de pagamento suportadas estruturalmente:
+
+- PIX;
+- cartão de crédito;
+- boleto;
+- manual;
+- aprovação administrativa.
+
+## Webhooks
+
+Estrutura preparada:
+
+- `gateway_webhook_logs`;
+- `gateway_events`;
+- `payment_attempts`.
+
+Status: handlers reais por provedor ainda pendentes.
+
+## Site de Vendas
+
+A landing page consome:
+
+- planos ativos;
+- planos públicos;
+- planos marcados para aparecer no site;
+- limites;
+- funcionalidades;
+- ciclos com preço ativo;
+- formas de pagamento públicas retornadas por `formas_pagamento_publicas`.
+
+Ela não deve exibir plano, preço ou forma de pagamento sem configuração.
+
+## Checkout
+
+Status atual:
+
+- registra transação pendente;
+- registra forma de pagamento;
+- resolve gateway conforme regra;
+- não libera recurso sem confirmação;
+- não processa cobrança real ainda.
+
+Para cobrança real, implementar adapters e webhooks dos provedores.
+
+## Armazenamento, Limites e Pacotes Extras
+
+O armazenamento foi preparado como recurso comercial quantificável usando a mesma estrutura de planos e add-ons:
+
+- configurar limites em `Planos > Limites por recurso`;
+- usar recursos como `storage_total_mb`, `storage_documents_mb`, `storage_attachments_mb`, `storage_reports_mb`, `storage_imports_mb`, `storage_exports_mb`, `storage_backups_mb`, `max_file_size_mb`, `max_files_count` e `monthly_upload_mb`;
+- cadastrar pacotes em `Add-ons de plano`, escolhendo um recurso de armazenamento e informando a quantidade em MB;
+- marcar pacotes como upsell ou order bump quando eles devem aparecer nesses fluxos;
+- vender pacotes pela área de add-ons, loja/upsell ou checkout, sempre como transação pendente.
+
+A migration `supabase/migrations/20260602133000_storage_commercial_limits.sql` cria:
+
+- `storage_arquivos`;
+- `storage_eventos`;
+- colunas comerciais de armazenamento em `plano_addons`, `upsells` e `order_bumps`;
+- funções `calcular_uso_armazenamento`, `verificar_limite_armazenamento`, `registrar_uso_armazenamento`, `marcar_arquivo_excluido`, `liberar_armazenamento_extra` e `recalcular_armazenamento_empresa`.
+
+Fluxo correto:
+
+1. SuperAdmin configura limite do plano e pacotes de armazenamento.
+2. Landing exibe o limite real vindo de `plano_limites`.
+3. Cliente compra pacote extra pelo checkout/add-on/upsell/order bump.
+4. Transação fica pendente e registra `produto_tipo = armazenamento` e `quantidade_mb`.
+5. O armazenamento só deve ser liberado depois de webhook real confirmado ou aprovação administrativa auditada.
+6. Antes de registrar arquivo, o backend deve chamar `registrar_uso_armazenamento`, que valida limite, tamanho máximo por arquivo, quantidade de arquivos, extras ativos e liberações manuais.
+
+Status honesto:
+
+- [~] estrutura de banco e funções criada em migration;
+- [~] telas de planos, add-ons, loja, landing e Meu Plano ajustadas;
+- [~] checkout registra compra pendente de armazenamento com metadata tipada;
+- [!] migration não aplicada neste ambiente;
+- [!] Supabase Storage/buckets reais não configurados/validados;
+- [!] gateway/webhook real ainda pendente, portanto pacote comprado não é liberado automaticamente;
+- [!] testes não executados porque não há package manager disponível.
+
+## Alertas
+
+Função SQL:
+
+- `gerar_alertas_operacionais`.
+
+Edge Function criada:
+
+- `supabase/functions/alertas-operacionais`.
+
+Status: deploy e cron ainda pendentes.
+
+## MFA/2FA
+
+O projeto usa Supabase Auth. A tela Conta possui fluxo TOTP:
+
+- enroll;
+- challenge;
+- verify;
+- unenroll.
+
+Status: implementado no código e auditado, não validado em runtime neste ambiente.
+
+## Dados Brasileiros
+
+Arquivo central:
+
+- `src/lib/brasil.ts`.
+
+Inclui:
+
+- CPF;
+- CNPJ;
+- telefone;
+- e-mail;
+- CEP;
+- lookup CNPJ;
+- lookup CEP.
+
+Testes mínimos:
+
+- `src/lib/brasil.test.ts`.
+
+## Validação
+
+O ambiente atual não possui npm/pnpm/yarn/bun/corepack/Supabase CLI.
+
+Quando o ambiente estiver completo, executar:
+
+```bash
+npm install
+npm run format
+npm run lint
+npm run typecheck
+npm run build
+npm test
+npm run supabase:types
+```
+
+## Multi-CNPJ, Filtro Multiempresa e CNPJ Extra
+
+Atualização de 2026-06-03:
+
+- A estrutura existente de `empresas` continua sendo a unidade operacional de CNPJ/PF do ambiente.
+- O agrupamento de acesso do usuário é feito por `usuarios_empresas`; não foi criada tabela paralela de tenant.
+- O filtro global da sidebar agora possui seleção múltipla para visão financeira:
+  - todas as empresas permitidas;
+  - uma empresa/CNPJ;
+  - combinações de múltiplas empresas/CNPJs.
+- Dashboard, Fluxo de Caixa, DRE e BI passaram a consumir a seleção global multiempresa no código.
+- O Dashboard exibe também uma visão consolidada por empresa/CNPJ quando há mais de uma empresa no escopo.
+- Em Lançamentos, quando há mais de uma empresa, o modal permite selecionar explicitamente a empresa/CNPJ do lançamento.
+- Contas bancárias, conciliação, lançamentos, parcelas e demais dados financeiros continuam vinculados por `empresa_id`.
+- Planos agora aceitam recursos comerciais `empresas` e `cnpjs` em `plano_limites`.
+- Add-ons agora aceitam `empresa_extra` e `cnpj_extra` em `plano_addons`.
+- A compra de CNPJ extra usa `transacoes_pagamento` com status `pendente` e metadata tipada; não há liberação falsa.
+- A nova migration `20260603100000_multi_cnpj_commercial_limits.sql` cria/atualiza:
+  - módulo `multi-cnpj`;
+  - funcionalidade `cnpj-extra`;
+  - add-on inicial `cnpj-extra-1`;
+  - RPC `verificar_limite_cnpjs`.
+- O cadastro de empresa/CNPJ chama `verificar_limite_cnpjs` antes de inserir e bloqueia quando o limite é atingido.
+- O vínculo do usuário com a nova empresa é gravado em `usuarios_empresas` após cadastro.
+- A landing passa a rotular corretamente limites como “CNPJs incluídos” quando vierem de `plano_limites`.
+
+Status honesto:
+
+- [~] implementado e validado por lint/typecheck/build/test no código;
+- [!] RPC/migration ainda não aplicada em Supabase real por falta de Docker ou `SUPABASE_ACCESS_TOKEN`;
+- [!] validação visual/browser não executada nesta rodada;
+- [!] bloqueio backend real depende da migration aplicada.
+
+## Status Final de Aceite
+
+Data: 2026-06-03.
+
+Comandos finais executados e aprovados:
+
+- `npm run format`;
+- `npm run lint`;
+- `npm run typecheck`;
+- `npm run build`;
+- `npm test`.
+
+Estado comercial aceito por código/build/test:
+
+- multigateway estrutural;
+- checkout pendente;
+- planos e limites comerciais;
+- add-ons, upsells e order bumps;
+- armazenamento comercial;
+- multi-CNPJ;
+- filtro global multiempresa;
+- CNPJ extra comercial;
+- landing dinâmica por dados configurados;
+- Meu Plano e telas administrativas estruturadas.
+
+Bloqueios para validação real de produção:
+
+- migrations não aplicadas por ausência de Docker/Supabase local ou token remoto;
+- Supabase types não regenerados por ausência de `SUPABASE_ACCESS_TOKEN`;
+- gateway/webhook reais não validados por ausência de credenciais;
+- scheduler real não validado;
+- MFA/TOTP não validado em runtime;
+- Supabase Storage/buckets não validados;
+- validação visual/browser não executada com banco real.
+
+Pendências técnicas documentadas:
+
+- 11 warnings `react-refresh/only-export-components`;
+- 3 vulnerabilidades npm que exigem upgrade breaking de Vite/Vitest;
+- chunk principal grande no build;
+- Browserslist/caniuse-lite desatualizado.

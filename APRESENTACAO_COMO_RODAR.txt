@@ -1,0 +1,26 @@
+CLIVUS - versão pronta para apresentação
+
+1) Extraia o ZIP.
+2) Abra a pasta extraída.
+3) Na barra de endereço da pasta, digite: cmd
+4) Rode:
+
+npm config set registry https://registry.npmjs.org/
+npm install
+npm run dev
+
+5) Abra no navegador:
+http://localhost:5173
+
+Login para apresentação:
+- Sem Supabase configurado, qualquer e-mail/senha entra em modo demo.
+- Você pode clicar em Entrar e depois acessar Dashboard.
+
+Comandos já validados nesta versão:
+npm run typecheck
+npm run build
+npm test
+
+Observação:
+- O app está preparado para apresentação sem login real e sem Supabase.
+- Para produção real, é necessário configurar o Supabase e aplicar migrations.

@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <title>CLIVUS Documentacao Desenvolvedor</title>
+  <style>
+    @page { margin: 28mm 20mm; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+      color: #172033;
+      line-height: 1.55;
+      font-size: 12px;
+    }
+    h1 { font-size: 26px; border-bottom: 2px solid #155eef; padding-bottom: 8px; margin-top: 0; }
+    h2 { font-size: 18px; margin-top: 28px; color: #155eef; }
+    h3 { font-size: 15px; margin-top: 20px; }
+    p { margin: 8px 0; }
+    ul { margin: 8px 0 12px 20px; padding: 0; }
+    li { margin: 4px 0; }
+    code { background: #eef2ff; padding: 1px 4px; border-radius: 4px; }
+    pre { background: #0f172a; color: #f8fafc; padding: 12px; border-radius: 8px; overflow-wrap: anywhere; white-space: pre-wrap; }
+    blockquote { border-left: 4px solid #155eef; padding: 8px 12px; color: #334155; background: #f8fafc; }
+  </style>
+</head>
+<body>
+<h1>CLIVUS — Documentação do Desenvolvedor</h1>
+<h2>1. Visão Técnica</h2>
+<p>O CLIVUS é uma aplicação web SaaS construída com:</p>
+<ul>
+<li>Vite;</li>
+<li>React;</li>
+<li>TypeScript;</li>
+<li>Tailwind CSS;</li>
+<li>shadcn/ui;</li>
+<li>Supabase;</li>
+<li>Vitest;</li>
+<li>ESLint;</li>
+<li>Prettier.</li>
+</ul>
+<p>O sistema usa <code>empresa_id</code> como unidade principal de isolamento operacional/financeiro e <code>usuarios_empresas</code> para vínculo entre usuários e empresas permitidas.</p>
+<h2>2. Estrutura Principal</h2>
+<p>Pastas relevantes:</p>
+<ul>
+<li><code>src/components</code>: componentes reutilizáveis e UI;</li>
+<li><code>src/contexts</code>: contextos globais de autenticação, empresa, idioma e tema;</li>
+<li><code>src/hooks</code>: hooks de acesso, limite e utilitários;</li>
+<li><code>src/integrations/supabase</code>: client e types Supabase;</li>
+<li><code>src/lib</code>: validações, pagamentos, armazenamento, multiempresa, formatação e auditoria;</li>
+<li><code>src/pages</code>: telas principais;</li>
+<li><code>supabase/migrations</code>: migrations SQL;</li>
+<li><code>supabase/functions</code>: Edge Functions;</li>
+<li><code>dist</code>: build de produção gerado;</li>
+<li><code>node_modules</code>: dependências instaladas no ambiente atual.</li>
+</ul>
+<h2>3. Scripts</h2>
+<p>Scripts do <code>package.json</code>:</p>
+<pre><code>npm run dev
+npm run build
+npm run lint
+npm run format
+npm run typecheck
+npm test
+npm run supabase:types</code></pre>
+<p>Observação: no ambiente usado para validação, <code>npm</code> não estava no PATH padrão. A validação foi executada com Node/NPM oficial local em <code>/private/tmp/node-official</code>.</p>
+<h2>4. Instalação</h2>
+<p>Pré-requisitos recomendados:</p>
+<ul>
+<li>Node.js compatível;</li>
+<li>npm;</li>
+<li>acesso a um projeto Supabase;</li>
+<li>variáveis <code>.env</code>;</li>
+<li>Supabase CLI para regenerar types;</li>
+<li>Docker para Supabase local, se desejado.</li>
+</ul>
+<p>Passos:</p>
+<pre><code>npm install
+npm run typecheck
+npm run build
+npm test</code></pre>
+<p>Variáveis atuais do frontend:</p>
+<ul>
+<li><code>VITE_SUPABASE_URL</code>;</li>
+<li><code>VITE_SUPABASE_PROJECT_ID</code>;</li>
+<li><code>VITE_SUPABASE_PUBLISHABLE_KEY</code>.</li>
+</ul>
+<p>Para regenerar types:</p>
+<pre><code>SUPABASE_ACCESS_TOKEN=... npm run supabase:types</code></pre>
+<h2>5. Supabase e Migrations</h2>
+<p>Migrations críticas:</p>
+<ul>
+<li><code>20260602120000_commercial_saas_restructure.sql</code>;</li>
+<li><code>20260602133000_storage_commercial_limits.sql</code>;</li>
+<li><code>20260603100000_multi_cnpj_commercial_limits.sql</code>.</li>
+</ul>
+<p>Essas migrations estruturam:</p>
+<ul>
+<li>planos comerciais;</li>
+<li>limites;</li>
+<li>add-ons;</li>
+<li>upsells;</li>
+<li>order bumps;</li>
+<li>gateways;</li>
+<li>webhooks;</li>
+<li>auditoria comercial;</li>
+<li>armazenamento;</li>
+<li>CNPJ extra;</li>
+<li>multi-CNPJ.</li>
+</ul>
+<p>Status da validação:</p>
+<ul>
+<li>não foram aplicadas no ambiente local porque Docker não existe;</li>
+<li>não foram aplicadas remotamente porque não há token/credencial Supabase administrativa.</li>
+</ul>
+<h2>6. Types Supabase</h2>
+<p>Arquivo:</p>
+<ul>
+<li><code>src/integrations/supabase/types.ts</code>.</li>
+</ul>
+<p>Status:</p>
+<ul>
+<li>contém ajustes manuais necessários para o código compilar;</li>
+<li>não foi regenerado via CLI porque <code>SUPABASE_ACCESS_TOKEN</code> estava ausente;</li>
+<li>tentativa de <code>supabase gen types</code> falhou com <code>Access token not provided</code>.</li>
+</ul>
+<h2>7. Multiempresa e Multi-CNPJ</h2>
+<p>Arquivos:</p>
+<ul>
+<li><code>src/contexts/EmpresaContext.tsx</code>;</li>
+<li><code>src/lib/multiEmpresa.ts</code>;</li>
+<li><code>src/lib/multiEmpresa.test.ts</code>;</li>
+<li><code>src/components/AppLayout.tsx</code>;</li>
+<li><code>src/pages/Index.tsx</code>;</li>
+<li><code>src/pages/FluxoCaixa.tsx</code>;</li>
+<li><code>src/pages/DRE.tsx</code>;</li>
+<li><code>src/pages/BI.tsx</code>;</li>
+<li><code>src/pages/Lancamentos.tsx</code>;</li>
+<li><code>src/pages/Empresas.tsx</code>.</li>
+</ul>
+<p>Conceitos:</p>
+<ul>
+<li><code>empresas</code>: lista de empresas permitidas ao usuário;</li>
+<li><code>empresaAtiva</code>: empresa usada para cadastros e contexto pontual;</li>
+<li><code>empresasSelecionadas</code>: lista usada para visão consolidada/multiempresa;</li>
+<li><code>resolveEmpresaScope</code>: calcula o escopo seguro com base nas empresas permitidas;</li>
+<li>consultas principais usam <code>.in('empresa_id', ids)</code>.</li>
+</ul>
+<h2>8. CNPJ Extra Comercial</h2>
+<p>Arquivos:</p>
+<ul>
+<li><code>src/lib/commercialResources.ts</code>;</li>
+<li><code>src/lib/payments.ts</code>;</li>
+<li><code>src/pages/Planos.tsx</code>;</li>
+<li><code>src/pages/PlanoAddons.tsx</code>;</li>
+<li><code>src/components/AddonsSection.tsx</code>;</li>
+<li><code>src/pages/Landing.tsx</code>;</li>
+<li><code>src/pages/Empresas.tsx</code>;</li>
+<li><code>supabase/migrations/20260603100000_multi_cnpj_commercial_limits.sql</code>.</li>
+</ul>
+<p>Recursos:</p>
+<ul>
+<li><code>empresas</code>;</li>
+<li><code>cnpjs</code>;</li>
+<li><code>empresa_extra</code>;</li>
+<li><code>cnpj_extra</code>.</li>
+</ul>
+<p>RPC preparada:</p>
+<ul>
+<li><code>verificar_limite_cnpjs</code>.</li>
+</ul>
+<p>Checkout:</p>
+<ul>
+<li>registra transação pendente;</li>
+<li>metadata tipada com <code>produto_tipo = cnpj_extra</code>;</li>
+<li>não libera antes de webhook real ou aprovação administrativa.</li>
+</ul>
+<h2>9. Armazenamento Comercial</h2>
+<p>Arquivos:</p>
+<ul>
+<li><code>src/lib/storage.ts</code>;</li>
+<li><code>src/lib/storage.test.ts</code>;</li>
+<li><code>src/pages/Assinatura.tsx</code>;</li>
+<li><code>src/pages/Planos.tsx</code>;</li>
+<li><code>src/pages/PlanoAddons.tsx</code>;</li>
+<li><code>src/pages/Landing.tsx</code>;</li>
+<li><code>supabase/migrations/20260602133000_storage_commercial_limits.sql</code>.</li>
+</ul>
+<p>RPCs preparadas:</p>
+<ul>
+<li><code>calcular_uso_armazenamento</code>;</li>
+<li><code>verificar_limite_armazenamento</code>;</li>
+<li><code>registrar_uso_armazenamento</code>;</li>
+<li><code>marcar_arquivo_excluido</code>;</li>
+<li><code>liberar_armazenamento_extra</code>;</li>
+<li><code>recalcular_armazenamento_empresa</code>.</li>
+</ul>
+<p>Status:</p>
+<ul>
+<li>validado por código/build/test;</li>
+<li>não validado em Supabase Storage real.</li>
+</ul>
+<h2>10. Pagamentos e Multigateway</h2>
+<p>Arquivo principal:</p>
+<ul>
+<li><code>src/lib/payments.ts</code>.</li>
+</ul>
+<p>Conceitos:</p>
+<ul>
+<li>forma de pagamento;</li>
+<li>ciclo de cobrança;</li>
+<li>produto;</li>
+<li>gateway resolvido;</li>
+<li>fallback;</li>
+<li>metadata tipada;</li>
+<li>transação pendente.</li>
+</ul>
+<p>Status:</p>
+<ul>
+<li>estrutura compilando;</li>
+<li>gateway real não conectado;</li>
+<li>webhooks reais não implementados/validados com credenciais;</li>
+<li>checkout não simula aprovação.</li>
+</ul>
+<h2>11. Validações Brasileiras</h2>
+<p>Arquivo:</p>
+<ul>
+<li><code>src/lib/brasil.ts</code>.</li>
+</ul>
+<p>Testes:</p>
+<ul>
+<li><code>src/lib/brasil.test.ts</code>.</li>
+</ul>
+<p>Inclui:</p>
+<ul>
+<li>CPF;</li>
+<li>CNPJ;</li>
+<li>telefone;</li>
+<li>e-mail;</li>
+<li>CEP;</li>
+<li>lookup CNPJ com mock em teste;</li>
+<li>lookup CEP com mock em teste.</li>
+</ul>
+<h2>12. Auditoria</h2>
+<p>Arquivo:</p>
+<ul>
+<li><code>src/lib/audit.ts</code>.</li>
+</ul>
+<p>Eventos auditados no código incluem:</p>
+<ul>
+<li>criação/edição/exclusão de empresas;</li>
+<li>tentativa bloqueada por limite de CNPJ;</li>
+<li>lançamentos;</li>
+<li>ações comerciais conforme estrutura existente.</li>
+</ul>
+<p>Eventos dependentes de banco/gateway/webhook precisam de migrations aplicadas.</p>
+<h2>13. Testes</h2>
+<p>Arquivos:</p>
+<ul>
+<li><code>src/test/example.test.ts</code>;</li>
+<li><code>src/lib/i18n.test.ts</code>;</li>
+<li><code>src/lib/storage.test.ts</code>;</li>
+<li><code>src/lib/brasil.test.ts</code>;</li>
+<li><code>src/lib/multiEmpresa.test.ts</code>.</li>
+</ul>
+<p>Resultado final:</p>
+<ul>
+<li>5 arquivos;</li>
+<li>15 testes;</li>
+<li>todos passaram.</li>
+</ul>
+<h2>14. Validação Final</h2>
+<p>Comandos finais executados:</p>
+<pre><code>npm run format
+npm run lint
+npm run typecheck
+npm run build
+npm test</code></pre>
+<p>Resultado:</p>
+<ul>
+<li>format passou;</li>
+<li>lint passou sem erros, com 11 warnings documentados;</li>
+<li>typecheck passou;</li>
+<li>build passou;</li>
+<li>testes passaram.</li>
+</ul>
+<p>Warnings remanescentes:</p>
+<ul>
+<li><code>react-refresh/only-export-components</code> em componentes/contextos compartilhados;</li>
+<li>chunk principal acima de 500 kB;</li>
+<li>Browserslist/caniuse-lite desatualizado.</li>
+</ul>
+<p>Vulnerabilidades remanescentes:</p>
+<ul>
+<li>3 vulnerabilidades npm dependentes de <code>npm audit fix --force</code>, com upgrades breaking de Vite/Vitest.</li>
+</ul>
+<h2>15. Pendências Externas</h2>
+<p>Para produção, ainda é necessário:</p>
+<ul>
+<li>aplicar migrations;</li>
+<li>regenerar Supabase types via CLI;</li>
+<li>configurar gateways reais;</li>
+<li>configurar webhooks;</li>
+<li>configurar scheduler;</li>
+<li>validar MFA/TOTP em runtime;</li>
+<li>configurar Supabase Storage/buckets;</li>
+<li>validar browser/runtime com banco real.</li>
+</ul>
+<p>Essas pendências são de ambiente/credencial/runtime, não de erro local nos comandos obrigatórios.</p>
+</body>
+</html>
